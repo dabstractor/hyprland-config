@@ -182,7 +182,18 @@ local scratchpads = {
 	{ key = "SUPER + M", name = "Mattermost", title = "Mattermost" },
 	{ key = "ALT + SUPER + U", name = "Docmost", title = "Docmost" },
 	{ key = "SUPER + V", name = "Jitsi_Meet", title = "Jitsi Meet" },
-	{ key = "SUPER + I", name = "Zoho_Mail", title = "Zoho Mail" },
+	{ key = "SUPER + CTRL + I", name = "Zoho_Mail", title = "Zoho Mail" },
+	-- Gmail (two Brave profiles)
+	{
+		key = "SUPER + I",
+		name = "Gmail_Profile_0",
+		title = "brave-mail.google.com__-Profile_0",
+	},
+	{
+		key = "ALT + SUPER + I",
+		name = "Gmail_Profile_4",
+		title = "brave-mail.google.com__-Profile_4",
+	},
 	-- AI Studio (two Brave profiles)
 	{
 		key = "SUPER + A",
