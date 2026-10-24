@@ -9,6 +9,10 @@
 -- (custom/env.lua is already required by hyprland.lua before this file)
 --
 
+if is_file_exists(HOME .. "/.config/hypr/custom/plugins.lua") then
+	require("custom.plugins")
+end
+
 -- VNC (thin-client) output resilience — VNC SESSION ONLY (IS_VNC_SESSION
 -- gate; see custom/env.lua for why the old WLR_BACKENDS gate was unsafe:
 -- WLR_BACKENDS/WAYLAND_DISPLAY leak between sessions via the shared
