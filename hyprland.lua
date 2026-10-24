@@ -28,11 +28,6 @@ end
 if is_file_exists(HOME .. "/.config/hypr/custom/rules.lua") then
 	require("custom.rules")
 end
--- Unbinds MUST load after end4-dots keybinds (required above) but BEFORE custom
--- keybinds/hyprscratch, so reclaimed keys (SUPER+V/A/B/M/Tab/...) are free to rebind.
-if is_file_exists(HOME .. "/.config/hypr/custom/unbinds.lua") then
-	require("custom.unbinds")
-end
 if is_file_exists(HOME .. "/.config/hypr/custom/keybinds.lua") then
 	require("custom.keybinds")
 end

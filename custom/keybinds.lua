@@ -9,6 +9,12 @@
 -- helpers, which relied on the now-broken `hyprctl dispatch <name> <params>`
 -- form and on jq.)
 ----------------------------------------------------------------------
+-- Unbinds MUST load after end4-dots keybinds (required above) but BEFORE custom
+-- keybinds/hyprscratch, so reclaimed keys (SUPER+V/A/B/M/Tab/...) are free to rebind.
+if is_file_exists(HOME .. "/.config/hypr/custom/unbinds.lua") then
+	require("custom.unbinds")
+end
+
 local win = require("custom.lib.windows")
 local ws = require("custom.lib.workspaces")
 
