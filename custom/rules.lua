@@ -78,6 +78,17 @@ hl.window_rule({
 	center = true,
 })
 
+-- Gmail (both profiles; same geometry as Zoho Mail). These are --app=URL
+-- windows, so match on class: Brave derives a stable app_id from the URL +
+-- profile directory (brave-mail.google.com__-Profile_0 / -Profile_4), while the
+-- title is dynamic ("Inbox - ... - Gmail"). See hyprscratch.conf Gmail_Profile_*.
+hl.window_rule({
+	match = { class = "^brave-mail\\.google\\.com__-Profile_[04]$" },
+	float = true,
+	size = { "60%", "80%" },
+	center = true,
+})
+
 -- Claude.
 hl.window_rule({
 	match = { title = "^Claude" },
