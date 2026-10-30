@@ -34,6 +34,8 @@ sel=$(fzf \
 	--layout=reverse --info=inline \
 	--prompt='chars ❯ ' \
 	--header 'enter: copy  ·  tab: add to selection  ·  esc: close' \
+	--preview "${dir}/preview.sh {}" \
+	--preview-window 'right:38%:wrap' \
 	</dev/null 2>/dev/null) || exit 0
 
 local -a picked=()
