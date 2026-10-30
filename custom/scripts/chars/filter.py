@@ -65,7 +65,8 @@ def rank(q, lines, emoji_start, counts, last):
         return (-counts.get(ch, 0), -last.get(ch, 0))
 
     if not q:
-        return lines
+        # Empty query: personal palette first (usage, recency), then file order.
+        return sorted(lines, key=use)
     qc = q.casefold()
     t1a, t1b, t2, t2b, t3p, t3e = [], [], [], [], [], []
     for i, ln in enumerate(lines):
