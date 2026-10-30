@@ -1,0 +1,378 @@
+·	typographic punctuation	U+00B7	·
+‘	left single quote curly apostrophe	U+2018	‘
+’	right single quote curly apostrophe	U+2019	’
+“	left double quote curly open	U+201C	“
+”	right double quote curly close	U+201D	”
+…	ellipsis dots three	U+2026	...
+–	en dash range	U+2013	–
+—	em dash	U+2014	—
+―	horizontal bar	U+2015	―
+‐	hyphen	U+2010	‐
+‑	non-breaking hyphen	U+2011	‐
+‒	figure dash	U+2012	‒
+«	left guillemet angle quote french open	U+00AB	«
+»	right guillemet angle quote french close	U+00BB	»
+‹	left single angle quote	U+2039	‹
+›	right single angle quote	U+203A	›
+¡	inverted exclamation spanish	U+00A1	¡
+¿	inverted question spanish	U+00BF	¿
+·	interpunct middle dot separator	U+00B7	·
+•	bullet point	U+2022	•
+′	prime minutes feet arcminute	U+2032	′
+″	double prime seconds inches arcsecond	U+2033	′′
+°	degree	U+00B0	°
+ª	feminine ordinal	U+00AA	a
+º	masculine ordinal	U+00BA	o
+·	legal symbols	U+00B7	·
+©	copyright	U+00A9	©
+®	registered trademark	U+00AE	®
+™	trademark tm	U+2122	TM
+℗	phonorecord sound recording copyright	U+2117	℗
+§	section	U+00A7	§
+¶	pilcrow paragraph	U+00B6	¶
+†	dagger	U+2020	†
+‡	double dagger	U+2021	‡
+№	numero number sign	U+2116	No
+·	currency	U+00B7	·
+€	euro	U+20AC	e
+£	pound sterling	U+00A3	£
+¥	yen yuan	U+00A5	y
+¢	cent	U+00A2	c
+₹	rupee indian	U+20B9	₹
+₽	ruble russian	U+20BD	r
+₩	won korean	U+20A9	w
+₺	lira turkish	U+20BA	₺
+₫	dong vietnamese	U+20AB	₫
+₴	hryvnia ukrainian	U+20B4	₴
+₦	naira nigerian	U+20A6	₦
+₱	peso philippine	U+20B1	₱
+฿	baht thai	U+0E3F	฿
+₡	colon costa rican	U+20A1	₡
+₪	shekel israeli	U+20AA	₪
+₮	tugrik mongolian	U+20AE	₮
+₾	lari georgian	U+20BE	₾
+₼	manat azerbaijani	U+20BC	₼
+₿	bitcoin crypto	U+20BF	₿
+¤	currency sign generic	U+00A4	¤
+·	math	U+00B7	·
+±	plus minus tolerance	U+00B1	±
+∓	minus plus	U+2213	∓
+×	times multiply	U+00D7	×
+÷	divide obelus	U+00F7	÷
+≈	approximately almost equal	U+2248	≈
+≠	not equal	U+2260	=
+≡	identical equivalence	U+2261	≡
+≅	congruent approximately equal	U+2245	≅
+≤	less or equal	U+2264	≤
+≥	greater or equal	U+2265	≥
+≪	much less	U+226A	≪
+≫	much greater	U+226B	≫
+∝	proportional to	U+221D	∝
+∞	infinity	U+221E	∞
+∑	sum summation	U+2211	∑
+∏	product pi	U+220F	∏
+√	square root	U+221A	√
+∛	cube root	U+221B	∛
+∜	fourth root	U+221C	∜
+∫	integral	U+222B	∫
+∬	double integral	U+222C	∫∫
+∮	contour integral	U+222E	∮
+∂	partial derivative	U+2202	∂
+∆	increment delta difference	U+2206	∆
+∇	nabla del gradient	U+2207	∇
+∈	element of in	U+2208	∈
+∉	not element of	U+2209	∈
+∃	there exists	U+2203	∃
+∀	for all	U+2200	∀
+∅	empty set null	U+2205	∅
+∩	intersection	U+2229	∩
+∪	union	U+222A	∪
+∖	set minus	U+2216	∖
+⊂	subset	U+2282	⊂
+⊃	superset	U+2283	⊃
+⊆	subset or equal	U+2286	⊆
+⊇	superset or equal	U+2287	⊇
+⊄	not subset	U+2284	⊂
+⊈	not subset or equal	U+2288	⊆
+⊕	circled plus xor	U+2295	⊕
+⊗	circled times tensor	U+2297	⊗
+⊙	circled dot	U+2299	⊙
+⊥	perpendicular	U+22A5	⊥
+∥	parallel	U+2225	∥
+∠	angle	U+2220	∠
+∟	right angle	U+221F	∟
+∴	therefore	U+2234	∴
+∵	because	U+2235	∵
+⁄	fraction slash solidus	U+2044	⁄
+‰	per mille	U+2030	‰
+‱	per ten thousand	U+2031	‱
+ℏ	hbar planck	U+210F	ħ
+ℓ	script small l mathematica	U+2113	l
+ℵ	aleph	U+2135	א
+ℜ	real part	U+211C	R
+ℑ	imaginary part	U+2111	I
+ℂ	double-struck c complex numbers	U+2102	C
+ℕ	double-struck n natural numbers	U+2115	N
+ℚ	double-struck q rational numbers	U+211A	Q
+ℝ	double-struck r real numbers	U+211D	R
+ℤ	double-struck z integers	U+2124	Z
+·	superscript	U+00B7	·
+⁰	superscript 0	U+2070	0
+¹	superscript 1	U+00B9	1
+²	superscript 2 squared	U+00B2	2
+³	superscript 3 cubed	U+00B3	3
+⁴	superscript 4	U+2074	4
+⁵	superscript 5	U+2075	5
+⁶	superscript 6	U+2076	6
+⁷	superscript 7	U+2077	7
+⁸	superscript 8	U+2078	8
+⁹	superscript 9	U+2079	9
+⁺	superscript plus	U+207A	+
+⁻	superscript minus	U+207B	−
+⁼	superscript equals	U+207C	=
+⁽	superscript left paren	U+207D	(
+⁾	superscript right paren	U+207E	)
+ⁿ	superscript n	U+207F	n
+ⁱ	superscript i	U+2071	i
+·	subscript	U+00B7	·
+₀	subscript 0	U+2080	0
+₁	subscript 1	U+2081	1
+₂	subscript 2 co2	U+2082	2
+₃	subscript 3	U+2083	3
+₄	subscript 4	U+2084	4
+₅	subscript 5	U+2085	5
+₆	subscript 6	U+2086	6
+₇	subscript 7	U+2087	7
+₈	subscript 8	U+2088	8
+₉	subscript 9	U+2089	9
+₊	subscript plus	U+208A	+
+₋	subscript minus	U+208B	−
+₌	subscript equals	U+208C	=
+₍	subscript left paren	U+208D	(
+₎	subscript right paren	U+208E	)
+ₐ	subscript a	U+2090	a
+ₑ	subscript e	U+2091	e
+ₒ	subscript o	U+2092	o
+ₓ	subscript x	U+2093	x
+ₕ	subscript h	U+2095	h
+ₖ	subscript k	U+2096	k
+ₗ	subscript l	U+2097	l
+ₘ	subscript m	U+2098	m
+ₙ	subscript n	U+2099	n
+ₚ	subscript p	U+209A	p
+ₛ	subscript s	U+209B	s
+ₜ	subscript t	U+209C	t
+ᵢ	subscript i	U+1D62	i
+ⱼ	subscript j	U+2C7C	j
+ᵣ	subscript r	U+1D63	r
+ᵤ	subscript u	U+1D64	u
+ᵥ	subscript v	U+1D65	v
+·	fractions	U+00B7	·
+½	one half	U+00BD	1⁄2
+⅓	one third	U+2153	1⁄3
+⅔	two thirds	U+2154	2⁄3
+¼	one quarter fourth	U+00BC	1⁄4
+¾	three quarters fourths	U+00BE	3⁄4
+⅕	one fifth	U+2155	1⁄5
+⅖	two fifths	U+2156	2⁄5
+⅗	three fifths	U+2157	3⁄5
+⅘	four fifths	U+2158	4⁄5
+⅙	one sixth	U+2159	1⁄6
+⅚	five sixths	U+215A	5⁄6
+⅐	one seventh	U+2150	1⁄7
+⅑	one ninth	U+2151	1⁄9
+⅛	one eighth	U+215B	1⁄8
+⅜	three eighths	U+215C	3⁄8
+⅝	five eighths	U+215D	5⁄8
+⅞	seven eighths	U+215E	7⁄8
+⅒	one tenth	U+2152	1⁄10
+·	roman numerals	U+00B7	·
+Ⅰ	roman numeral one	U+2160	I
+Ⅱ	roman numeral two	U+2161	II
+Ⅲ	roman numeral three	U+2162	III
+Ⅳ	roman numeral four	U+2163	IV
+Ⅴ	roman numeral five	U+2164	V
+Ⅵ	roman numeral six	U+2165	VI
+Ⅶ	roman numeral seven	U+2166	VII
+Ⅷ	roman numeral eight	U+2167	VIII
+Ⅸ	roman numeral nine	U+2168	IX
+Ⅹ	roman numeral ten	U+2169	X
+Ⅺ	roman numeral eleven	U+216A	XI
+Ⅻ	roman numeral twelve	U+216B	XII
+Ⅼ	roman numeral fifty	U+216C	L
+Ⅽ	roman numeral hundred	U+216D	C
+Ⅾ	roman numeral five hundred	U+216E	D
+Ⅿ	roman numeral thousand	U+216F	M
+ⅰ	roman numeral small one	U+2170	i
+ⅱ	roman numeral small two	U+2171	ii
+ⅲ	roman numeral small three	U+2172	iii
+ⅳ	roman numeral small four	U+2173	iv
+ⅴ	roman numeral small five	U+2174	v
+ⅵ	roman numeral small six	U+2175	vi
+ⅶ	roman numeral small seven	U+2176	vii
+ⅷ	roman numeral small eight	U+2177	viii
+ⅸ	roman numeral small nine	U+2178	ix
+ⅹ	roman numeral small ten	U+2179	x
+ⅺ	roman numeral small eleven	U+217A	xi
+ⅻ	roman numeral small twelve	U+217B	xii
+·	circled numbers	U+00B7	·
+⓪	circled zero	U+24EA	0
+①	circled one	U+2460	1
+②	circled two	U+2461	2
+③	circled three	U+2462	3
+④	circled four	U+2463	4
+⑤	circled five	U+2464	5
+⑥	circled six	U+2465	6
+⑦	circled seven	U+2466	7
+⑧	circled eight	U+2467	8
+⑨	circled nine	U+2468	9
+⑩	circled ten	U+2469	10
+⑪	circled eleven	U+246A	11
+⑫	circled twelve	U+246B	12
+⑬	circled thirteen	U+246C	13
+⑭	circled fourteen	U+246D	14
+⑮	circled fifteen	U+246E	15
+⑯	circled sixteen	U+246F	16
+⑰	circled seventeen	U+2470	17
+⑱	circled eighteen	U+2471	18
+⑲	circled nineteen	U+2472	19
+⑳	circled twenty	U+2473	20
+·	arrows	U+00B7	·
+←	left arrow	U+2190	←
+↑	up arrow	U+2191	↑
+→	right arrow	U+2192	→
+↓	down arrow	U+2193	↓
+↔	left right arrow	U+2194	↔
+↕	up down arrow	U+2195	↕
+↖	northwest arrow up left	U+2196	↖
+↗	northeast arrow up right	U+2197	↗
+↘	southeast arrow down right	U+2198	↘
+↙	southwest arrow down left	U+2199	↙
+⇒	double right arrow implies	U+21D2	⇒
+⇔	double left right arrow iff	U+21D4	⇔
+⇐	double left arrow	U+21D0	⇐
+⇑	double up arrow	U+21D1	⇑
+⇓	double down arrow	U+21D3	⇓
+↵	return enter newline arrow	U+21B5	↵
+↳	down then right arrow continuation	U+21B3	↳
+↰	up then left arrow	U+21B0	↰
+↱	up then right arrow	U+21B1	↱
+↦	rightwards arrow from bar maps to	U+21A6	↦
+⇄	right left arrows swap	U+21C4	⇄
+⇅	up down arrows	U+21C5	⇅
+⇤	arrow to bar	U+21E4	⇤
+⇥	arrow from bar tab	U+21E5	⇥
+⟵	long left arrow	U+27F5	⟵
+⟶	long right arrow	U+27F6	⟶
+⟷	long left right arrow	U+27F7	⟷
+⟹	long double right arrow implies	U+27F9	⟹
+·	checks and status	U+00B7	·
+✓	check mark	U+2713	✓
+✔	heavy check mark	U+2714	✔
+✗	ballot x cross	U+2717	✗
+✘	heavy ballot x cross	U+2718	✘
+☑	ballot box with check	U+2611	☑
+☒	ballot box with x	U+2612	☒
+⚠	warning	U+26A0	⚠
+★	star	U+2605	★
+☆	white star outline	U+2606	☆
+✦	star four points	U+2726	✦
+✧	white star four points	U+2727	✧
+☢	radioactive	U+2622	☢
+☣	biohazard	U+2623	☣
+☡	caution	U+2621	☡
+☮	peace	U+262E	☮
+☯	yin yang	U+262F	☯
+♀	female venus	U+2640	♀
+♂	male mars	U+2642	♂
+⌂	house home	U+2302	⌂
+⚑	flag	U+2691	⚑
+·	music	U+00B7	·
+♪	eighth note	U+266A	♪
+♫	beamed notes	U+266B	♫
+♯	sharp	U+266F	♯
+♭	flat	U+266D	♭
+♮	natural	U+266E	♮
+𝄞	treble clef g clef	U+1D11E	𝄞
+·	cards	U+00B7	·
+♠	spade	U+2660	♠
+♣	club	U+2663	♣
+♥	heart	U+2665	♥
+♦	diamond	U+2666	♦
+·	chess	U+00B7	·
+♔	white king	U+2654	♔
+♕	white queen	U+2655	♕
+♖	white rook	U+2656	♖
+♗	white bishop	U+2657	♗
+♘	white knight	U+2658	♘
+♙	white pawn	U+2659	♙
+♚	black king	U+265A	♚
+♛	black queen	U+265B	♛
+♜	black rook	U+265C	♜
+♝	black bishop	U+265D	♝
+♞	black knight	U+265E	♞
+♟	black pawn	U+265F	♟
+·	technical keys	U+00B7	·
+⌘	command cmd place of interest	U+2318	⌘
+⌥	option alt	U+2325	⌥
+⌃	control ctrl up arrowhead	U+2303	⌃
+⇧	shift	U+21E7	⇧
+⏎	return key enter	U+23CE	⏎
+⌫	delete left backspace	U+232B	⌫
+⌦	delete forward	U+2326	⌦
+⎋	escape esc	U+238B	⎋
+␣	open box space	U+2423	␣
+⏏	eject	U+23CF	⏏
+⇪	caps lock	U+21EA	⇪
+·	box drawing	U+00B7	·
+─	box light horizontal	U+2500	─
+│	box light vertical	U+2502	│
+┌	box light down right	U+250C	┌
+┐	box light down left	U+2510	┐
+└	box light up right	U+2514	└
+┘	box light up left	U+2518	┘
+├	box light vertical right	U+251C	├
+┤	box light vertical left	U+2524	┤
+┬	box light down horizontal	U+252C	┬
+┴	box light up horizontal	U+2534	┴
+┼	box light vertical horizontal	U+253C	┼
+═	box double horizontal	U+2550	═
+║	box double vertical	U+2551	║
+╔	box double down right	U+2554	╔
+╗	box double down left	U+2557	╗
+╚	box double up right	U+255A	╚
+╝	box double up left	U+255D	╝
+╠	box double vertical right	U+2560	╠
+╣	box double vertical left	U+2563	╣
+╦	box double down horizontal	U+2566	╦
+╩	box double up horizontal	U+2569	╩
+╬	box double vertical horizontal	U+256C	╬
+╭	box arc down right rounded	U+256D	╭
+╮	box arc down left rounded	U+256E	╮
+╯	box arc up left rounded	U+256F	╯
+╰	box arc up right rounded	U+2570	╰
+·	block shades	U+00B7	·
+█	full block	U+2588	█
+▀	upper half block	U+2580	▀
+▄	lower half block	U+2584	▄
+▌	left half block	U+258C	▌
+▐	right half block	U+2590	▐
+░	light shade	U+2591	░
+▒	medium shade	U+2592	▒
+▓	dark shade	U+2593	▓
+▁	lower one eighth block	U+2581	▁
+▂	lower one quarter block	U+2582	▂
+▃	lower three eighths block	U+2583	▃
+▅	lower five eighths block	U+2585	▅
+▆	lower three quarters block	U+2586	▆
+▇	lower seven eighths block	U+2587	▇
+▉	left seven eighths block	U+2589	▉
+▊	left three quarters block	U+258A	▊
+▋	left five eighths block	U+258B	▋
+▍	left three eighths block	U+258D	▍
+▎	left one quarter block	U+258E	▎
+▏	left one eighth block	U+258F	▏
+▔	upper one eighth block	U+2594	▔
+·	degree compounds	U+00B7	·
+°C	degrees celsius centigrade	U+00B0 U+0043	°C
+°F	degrees fahrenheit	U+00B0 U+0046	°F

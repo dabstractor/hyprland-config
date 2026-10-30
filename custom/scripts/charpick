@@ -1,0 +1,44 @@
+#!/usr/bin/env zsh
+# charpick — special characters & emoji picker (fzf → wl-copy).
+# Matching/ranking is owned by chars/filter.py (tiered: hard base-char matches
+# first, description matches after), driven through fzf --disabled +
+# change:reload — fzf only renders and navigates. Regenerate data with
+# chars/build.py; hand-edit static.tsv (or user.tsv, which outranks all).
+emulate -L zsh
+
+local -r dir="${0:A:h}/chars"
+local -r filter="${dir}/filter.py"
+
+local f found=0
+for f in latin static emoji; do
+	[[ -s "${dir}/${f}.tsv" ]] && (( found++ ))
+done
+if (( ! found )); then
+	print -u2 "charpick: no data files in $dir (run ${dir}/build.py)"
+	read -rsk1 '?press any key to close'
+	exit 1
+fi
+if [[ ! -x $filter ]]; then
+	print -u2 "charpick: $filter missing or not executable"
+	read -rsk1 '?press any key to close'
+	exit 1
+fi
+
+local sel
+sel=$(fzf \
+	--disabled \
+	--bind "start:reload(${filter} '')" \
+	--bind "change:reload(${filter} {q})" \
+	--multi \
+	--delimiter='\t' --with-nth=1,2 --tabstop=4 \
+	--layout=reverse --info=inline \
+	--prompt='chars ❯ ' \
+	--header 'enter: copy  ·  tab: add to selection  ·  esc: close' \
+	</dev/null 2>/dev/null) || exit 0
+
+local -a picked=()
+local line
+for line in ${(f)sel}; do
+	picked+=("${line%%$'\t'*}")
+done
+printf %s "${(j::)picked}" | wl-copy

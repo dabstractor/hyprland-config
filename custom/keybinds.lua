@@ -281,7 +281,14 @@ hl.bind(
 	)
 ) -- little/lite model (small.en only)
 
-hl.bind("SUPER + E", hl.dsp.global("quickshell:overviewEmojiToggle"))
+-- SUPER+E is the terminal charpick scratchpad (chars, bound in
+-- custom/hyprscratch.lua). The Quickshell GUI emoji picker stays reachable
+-- here for when a color/GUI picker is preferable.
+hl.bind(
+	"SUPER + CTRL + E",
+	hl.dsp.global("quickshell:overviewEmojiToggle"),
+	{ description = "Emoji: Quickshell GUI picker" }
+)
 
 ----------------------------------------------------------------------
 -- Dwindle split-direction toggle
@@ -298,7 +305,7 @@ hl.bind("SUPER + ALT + S", hl.dsp.layout("togglesplit"), { description = "Dwindl
 -- double-cycling; removed in favor of the fullscreen-aware cycle_fs_aware
 -- bind above. ALT+SUPER+Tab keeps the quickshell overview.
 hl.bind(
-	"ALT + SUPER + Tab",
+	"SUPER + ALT + Tab",
 	hl.dsp.global("quickshell:overviewWorkspacesToggle"),
 	{ description = "Shell: Toggle overview" }
 )
@@ -306,7 +313,7 @@ hl.bind(
 -- dlna video picker: ephemeral floating alacritty, fresh instance every
 -- press, dies after selection (window rule in custom/rules.lua)
 hl.bind(
-	"ALT + SUPER + T",
+	"SUPER + ALT + T",
 	hl.dsp.exec_cmd("alacritty --title dlna-picker -e dlna"),
 	{ description = "dlna: video picker" }
 )

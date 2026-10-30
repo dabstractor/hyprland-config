@@ -212,6 +212,8 @@ local scratchpads = {
 	{ key = "ALT + SUPER + Semicolon", name = "obsidian", title = "obsidian" },
 	-- Clipboard history
 	{ key = "SUPER + Return", name = "cliphist", title = "cliphist" },
+	-- Character / emoji picker (terminal charpick -> wl-copy; chars/ data dir)
+	{ key = "SUPER + E", name = "chars", title = "chars" },
 }
 
 for _, sp in ipairs(scratchpads) do
