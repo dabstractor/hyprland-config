@@ -42,3 +42,11 @@ for line in ${(f)sel}; do
 	picked+=("${line%%$'\t'*}")
 done
 printf %s "${(j::)picked}" | wl-copy
+
+# Log what was picked (one line per entry) so filter.py can rank by usage.
+local -r hist="${XDG_CACHE_HOME:-$HOME/.cache}/charpick/history"
+mkdir -p ${hist:h}
+print -rl -- $picked >> $hist
+if (( $(wc -l < $hist) > 1000 )); then
+	tail -n 500 $hist > $hist.tmp && mv $hist.tmp $hist
+fi

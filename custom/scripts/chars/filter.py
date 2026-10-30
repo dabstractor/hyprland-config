@@ -24,6 +24,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ("user.tsv", "latin.tsv", "static.tsv", "emoji.tsv")
 
 
+def load_hist():
+    """Selection counts from the history file charpick appends to."""
+    p = os.path.join(
+        os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")),
+        "charpick", "history",
+    )
+    try:
+        with open(p, encoding="utf-8") as fh:
+            rows = fh.read().splitlines()[-1000:]
+    except OSError:
+        return {}, {}
+    counts, last = {}, {}
+    for i, ch in enumerate(rows):
+        counts[ch] = counts.get(ch, 0) + 1
+        last[ch] = i
+    return counts, last
+
+
 def load():
     lines, emoji_start = [], -1
     for f in FILES:
@@ -41,7 +59,11 @@ def is_subseq(q, hay):
     return all(c in it for c in q)
 
 
-def rank(q, lines, emoji_start):
+def rank(q, lines, emoji_start, counts, last):
+    def use(ln):  # usage-first within a section; file order breaks ties
+        ch = ln.split("\t", 1)[0]
+        return (-counts.get(ch, 0), -last.get(ch, 0))
+
     if not q:
         return lines
     qc = q.casefold()
@@ -62,16 +84,19 @@ def rank(q, lines, emoji_start):
             t2b.append((emo, ln))
         elif is_subseq(qc, (tags + " " + cp + " " + b).casefold()):
             (t3e if emo else t3p).append(ln)
-    pick = lambda ts: [ln for _, ln in sorted(ts, key=lambda t: t[0])]  # noqa: E731
-    t2 = [ln for _, _, ln in sorted(t2, key=lambda t: (t[0], t[1]))]
+    pick = lambda ts: [ln for _, ln in sorted(ts, key=lambda t: (t[0],) + use(t[1]))]  # noqa: E731
+    t2 = [ln for _, _, ln in sorted(t2, key=lambda t: (t[0],) + use(t[2]) + (t[1],))]
+    t3p.sort(key=use)
+    t3e.sort(key=use)
     return pick(t1a) + pick(t1b) + t2 + pick(t2b) + t3p + t3e
 
 
 def main():
     q = sys.argv[1] if len(sys.argv) > 1 else ""
     lines, emoji_start = load()
+    counts, last = load_hist()
     try:
-        out = rank(q, lines, emoji_start)
+        out = rank(q, lines, emoji_start, counts, last)
         if out:
             sys.stdout.write("\n".join(out) + "\n")
         sys.stdout.flush()
