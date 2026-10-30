@@ -50,7 +50,9 @@ def load():
             if f == "emoji.tsv":
                 emoji_start = len(lines)
             with open(p, encoding="utf-8") as fh:
-                lines.extend(fh.read().splitlines())
+                for ln in fh.read().splitlines():
+                    if ln and not ln.startswith("#"):
+                        lines.append(ln)
     return lines, emoji_start
 
 

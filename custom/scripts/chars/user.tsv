@@ -1,0 +1,7 @@
+# user.tsv - your personal entries, loaded BEFORE all built-ins, so they
+# outrank everything. One entry per line, no rebuild needed:
+#
+#   <char><TAB>searchable tags
+#
+# Example (remove the leading '#' to activate):
+# my-glyph	my custom sig mark
