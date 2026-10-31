@@ -30,20 +30,42 @@ sel=$(fzf \
 	--bind "start:reload(${filter} '')" \
 	--bind "change:reload(${filter} {q})" \
 	--multi \
+	--expect=alt-enter \
 	--delimiter='\t' --with-nth=1,2 --tabstop=4 \
 	--layout=reverse --info=inline \
 	--prompt='chars ❯ ' \
-	--header 'enter: copy  ·  tab: add to selection  ·  esc: close' \
+	--header 'enter: copy  ·  alt-enter: type at cursor  ·  tab: multi  ·  esc: close' \
 	--preview "${dir}/preview.sh {}" \
 	--preview-window 'right:38%:wrap' \
 	</dev/null 2>/dev/null) || exit 0
 
+local -a out=("${(f)sel}")
 local -a picked=()
 local line
-for line in ${(f)sel}; do
+for line in ${(@)out[2,-1]}; do
 	picked+=("${line%%$'\t'*}")
 done
-printf %s "${(j::)picked}" | wl-copy
+(( ${#picked} )) || exit 0
+
+local text="${(j::)picked}"
+if [[ "${out[1]}" == "alt-enter" ]]; then
+	# The picker's terminal holds focus until this script exits, so the
+	# injector must run detached: charpick exits, the window dies, focus
+	# returns to the real target — only then type. Paced (-d 12) like
+	# voice-typing: the compositor silently drops 0-gap synthetic keys.
+	# Fallbacks: wtype -> ydotool -> clipboard.
+	setsid -f zsh -c '
+		for i in {1..25}; do
+			hyprctl activewindow -j 2>/dev/null | grep -qF "$2" || break
+			sleep 0.1
+		done
+		sleep 0.1
+		command -v wtype >/dev/null && wtype -d 12 -- "$1" && exit 0
+		command -v ydotool >/dev/null && ydotool type --key-delay 12 -- "$1" && exit 0
+		printf %s "$1" | wl-copy' _ "$text" '"initialTitle": "chars"' >/dev/null 2>&1
+else
+	printf %s "$text" | wl-copy
+fi
 
 # Log what was picked (one line per entry) so filter.py can rank by usage.
 local -r hist="${XDG_CACHE_HOME:-$HOME/.cache}/charpick/history"
