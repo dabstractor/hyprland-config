@@ -30,29 +30,20 @@ sel=$(fzf \
 	--bind "start:reload(${filter} '')" \
 	--bind "change:reload(${filter} {q})" \
 	--multi \
-	--expect=alt-enter \
 	--delimiter='\t' --with-nth=1,2 --tabstop=4 \
 	--layout=reverse --info=inline \
 	--prompt='chars ❯ ' \
-	--header 'enter: copy  ·  alt-enter: type at cursor  ·  tab: multi  ·  esc: close' \
+	--header 'enter: copy  ·  tab: add to selection  ·  esc: close' \
 	--preview "${dir}/preview.sh {}" \
 	--preview-window 'right:38%:wrap' \
 	</dev/null 2>/dev/null) || exit 0
 
-local -a out=("${(f)sel}")
 local -a picked=()
 local line
-for line in ${(@)out[2,-1]}; do
+for line in ${(f)sel}; do
 	picked+=("${line%%$'\t'*}")
 done
-(( ${#picked} )) || exit 0
-
-local text="${(j::)picked}"
-if [[ "${out[1]}" == "alt-enter" ]] && command -v wtype >/dev/null; then
-	wtype -- "$text" || printf %s "$text" | wl-copy
-else
-	printf %s "$text" | wl-copy
-fi
+printf %s "${(j::)picked}" | wl-copy
 
 # Log what was picked (one line per entry) so filter.py can rank by usage.
 local -r hist="${XDG_CACHE_HOME:-$HOME/.cache}/charpick/history"
