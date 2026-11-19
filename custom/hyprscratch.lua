@@ -73,3 +73,28 @@ local scratchpads = {
 }
 
 require("custom.lib.hyprscratch").install(scratchpads)
+
+-- ═════════════════════════════════════════════════════════════════════════
+-- PERSISTENT PARKING SPECIALS — wedge fix, 2026-11-18. Do not remove.
+--
+-- hyprscratch hides a pad by moving its window to special:<name> via the
+-- window.move dispatcher. On Hyprland 0.56.2 that move FAILS with "Invalid
+-- workspace" unless the special workspace already exists (this flooded
+-- /tmp/hyprscratch/hyprscratch.log and made pads un-hideable), and Hyprland
+-- destroys a special workspace once it is left empty. The daemon's own fix
+-- (hyprctl keyword workspace special:<name>, persistent:true) is mangled by
+-- the Lua-config keyword path into a useless "special:special:" rule plus a
+-- config error. Declaring each pad's special persistent HERE keeps it alive
+-- after its first use, so window.move always finds it. Rules only take effect
+-- when a special exists -- none are created eagerly. Keep in sync with the
+-- scratchpad names in ~/.config/hypr/hyprscratch.conf.
+local PERSISTENT_SPECIALS = {
+	"terminal", "Looking_Glass", "btop", "Calculator", "ClickUp", "Figma",
+	"Signal", "Mattermost", "Docmost", "Jitsi_Meet", "YouTube_Music",
+	"Zoho_Mail", "Gmail_Profile_0", "Gmail_Profile_4", "AI_Studio_Profile_0",
+	"AI_Studio_Profile_1", "ChatGPT", "Claude", "neovide-obsidian-vault",
+	"obsidian", "cliphist", "chars",
+}
+for _, name in ipairs(PERSISTENT_SPECIALS) do
+	hl.workspace_rule({ workspace = "special:" .. name, persistent = true })
+end

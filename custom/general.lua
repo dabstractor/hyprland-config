@@ -150,9 +150,13 @@ hl.config({
 
 hl.config({
 	input = {
-		repeat_rate = 25,
+		repeat_rate = 15,
 		repeat_delay = 200,
 		kb_options = "fkeys:basic_13-24",
+
+		follow_mouse = 2,
+		float_switch_override_focus = 0,
+		off_window_axis_events = 2,
 	},
 })
 
