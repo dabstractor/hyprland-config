@@ -13,4 +13,5 @@
 local M = {}
 M.windows = require("custom.lib.windows")
 M.workspaces = require("custom.lib.workspaces")
+M.hscratch = require("custom.lib.hscratch")
 return M

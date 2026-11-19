@@ -55,6 +55,21 @@ end)
 -- window.active only fires on a real focus change (not on title/class refresh
 -- of the already-active window), so no address-dedup is needed here. It also
 -- covers special-workspace toggles (which move focus).
+--
+-- KNOWN INTERACTION (documented; suppression NOT implemented): this jiggle
+-- also fires after focus CYCLING dispatches (SUPER+Tab, SUPER+grave same-class
+-- cycling in custom/lib/windows.lua), and hover-heavy pages (GitHub) can
+-- briefly eat fast re-presses for a few hundred ms. HOWEVER: an isolated
+-- repro attempt (cursor parked inside the window being cycled away from,
+-- plain windows, window.active logging) showed NO focus yank-back/flap — one
+-- clean activation per press. The follow_mouse refocus-flap theory is
+-- therefore UNPROVEN; the leading suspect is renderer-side (synthetic hover
+-- events janking the browser surface). If it ever recurs often enough to
+-- chase: the candidate fix is a one-shot flag (e.g. _G.__skip_jiggle = true)
+-- set by the dispatcher before hl.dsp.focus(...) and check-and-cleared below
+-- (return early, skip one arm); verified low-risk since cycling never moves
+-- the cursor and workspace switches still jiggle via the workspace.active
+-- listener. Repro needs the offending page, not plain windows.
 hl.on("window.active", function()
 	schedule_jiggle()
 end)

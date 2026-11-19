@@ -84,6 +84,126 @@ function M.cycle_fs_aware(next_)
 end
 
 ----------------------------------------------------------------------
+-- Same-class cycling (macOS Cmd+`-style), burst-based
+----------------------------------------------------------------------
+
+-- A burst starts on the first Super+grave press after Super was released
+-- (the SUPER_L/SUPER_R release binds in custom/keybinds.lua call
+-- reset_class_cycle): matching windows are FROZEN into a ring, most-recently-
+-- used first with the focused window at index 1. While Super stays held, each
+-- press advances the index through that frozen list -- focus changes never
+-- reshuffle it, so every sibling is visited before wrapping. (Recomputing a
+-- recency-sorted ring per press would just ping-pong between the two most
+-- recent windows: focus_history_id ranks the active window 0 and the window
+-- just left 1.) The burst survives only while its anchor holds -- same class
+-- and workspace, active window == last landing, window set unchanged;
+-- anything else (mouse focus, workspace switch, open/close) starts a fresh
+-- burst from the current window.
+local class_cycle_seq = nil
+
+function M.reset_class_cycle()
+	class_cycle_seq = nil
+end
+
+function M.cycle_class_matches(next_)
+	local cur = hl.get_active_window()
+	if cur == nil then
+		return M.reset_class_cycle()
+	end
+	-- Anchor on the focused window's own workspace (falls back to the active
+	-- one) so this also works inside a special/scratchpad workspace.
+	local ws = cur.workspace or hl.get_active_workspace()
+	if ws == nil then
+		return M.reset_class_cycle()
+	end
+
+	local fresh = {}
+	for _, w in ipairs(hl.get_workspace_windows(ws)) do
+		if w.class == cur.class then
+			fresh[#fresh + 1] = w
+		end
+	end
+	if #fresh < 2 then
+		return M.reset_class_cycle() -- no siblings to cycle to
+	end
+
+	-- Continue the burst only if the anchor holds and the set is unchanged
+	-- (same count AND every frozen address still present).
+	local seq = class_cycle_seq
+	if seq ~= nil
+		and seq.class == cur.class
+		and seq.ws_id == ws.id
+		and seq.last_addr == cur.address
+		and #seq.ring == #fresh
+	then
+		local present = {}
+		for _, w in ipairs(fresh) do
+			present[w.address] = true
+		end
+		for _, addr in ipairs(seq.ring) do
+			if not present[addr] then
+				seq = nil
+				break
+				end
+		end
+	else
+		seq = nil
+	end
+
+	local ring, idx
+	if seq ~= nil then
+		ring, idx = seq.ring, seq.idx
+	else
+		-- Fresh burst: [active, then siblings MRU-first]. focus_history_id
+		-- ranks the active window 0 and siblings 1.. by recency, so ascending
+		-- order IS MRU order; the address tie-break keeps never-focused
+		-- siblings (all rank 0) deterministic.
+		local siblings = {}
+		for _, w in ipairs(fresh) do
+			if w.address ~= cur.address then
+				siblings[#siblings + 1] = w
+			end
+		end
+		table.sort(siblings, function(a, b)
+			if a.focus_history_id ~= b.focus_history_id then
+				return a.focus_history_id < b.focus_history_id
+			end
+			return a.address < b.address
+		end)
+		ring = { cur.address }
+		for _, w in ipairs(siblings) do
+			ring[#ring + 1] = w.address
+		end
+		idx = 1
+	end
+
+	local n = #ring
+	idx = next_ and (idx % n) + 1 or ((idx - 2) % n) + 1
+	class_cycle_seq = {
+		ring = ring,
+		idx = idx,
+		class = cur.class,
+		ws_id = ws.id,
+		last_addr = ring[idx],
+	}
+
+	-- Focus the target, carrying fullscreen/maximized state (cycle_fs_aware).
+	local fs, fsc = cur.fullscreen, cur.fullscreen_client
+	hl.dispatch(hl.dsp.focus({ window = "address:" .. ring[idx] }))
+	if fs ~= 0 or fsc ~= 0 then
+		local now = hl.get_active_window()
+		if now ~= nil then
+			hl.dispatch(hl.dsp.window.fullscreen_state({
+				internal = fs,
+				client = fsc,
+				action = "set",
+				window = "address:" .. now.address,
+			}))
+		end
+	end
+end
+
+----------------------------------------------------------------------
 -- Cursor zoom (screen magnifier)
 ----------------------------------------------------------------------
 

@@ -89,6 +89,14 @@ hl.window_rule({
 	center = true,
 })
 
+-- ChatGPT.
+hl.window_rule({
+	match = { title = "www.chatgpt.com_/" },
+	float = true,
+	size = { "80%", "99.5%" },
+	move = { "0%", "-1.2%" },
+})
+
 -- Claude.
 hl.window_rule({
 	match = { title = "^Claude" },

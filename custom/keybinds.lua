@@ -22,6 +22,8 @@ local resize_if_ok = win.resize_if_ok
 local move_if_ok = win.move_if_ok
 local move_or_focus = win.move_or_focus
 local cycle_fs_aware = win.cycle_fs_aware
+local cycle_class_matches = win.cycle_class_matches
+local reset_class_cycle = win.reset_class_cycle
 local zoomfunction = win.zoomfunction
 local carry_window = ws.carry_window
 local inject_workspace = ws.inject_workspace
@@ -79,6 +81,27 @@ end)
 hl.bind("SUPER + SHIFT + Tab", function()
 	cycle_fs_aware(false)
 end)
+
+-- Cycle same-class windows on the current workspace (macOS Cmd+` style:
+-- iterate the focused app's windows only). Impl: cycle_class_matches in
+-- custom/lib/windows.lua.
+hl.bind("SUPER + grave", function()
+	cycle_class_matches(true)
+end, { description = "Focus: next window of same app (workspace)" })
+hl.bind("SUPER + SHIFT + grave", function()
+	cycle_class_matches(false)
+end, { description = "Focus: previous window of same app (workspace)" })
+
+-- End the same-app cycling burst when Super is released (macOS Cmd+` style:
+-- releasing the mod restarts the list on the next press). The SUPER+SUPER_L/R
+-- slots were reclaimed from the end4 launcher in custom/unbinds.lua. These
+-- fire on mod-key RELEASE only, and transparent keeps them live mid-burst.
+hl.bind("SUPER + SUPER_L", function()
+	reset_class_cycle()
+end, { release = true, transparent = true, description = "Focus: end same-app cycle burst" })
+hl.bind("SUPER + SUPER_R", function()
+	reset_class_cycle()
+end, { release = true, transparent = true, description = "Focus: end same-app cycle burst" })
 
 -- Move windows (tiled) / Focus windows (floating)
 hl.bind("CTRL + SUPER + mouse_down", function()
@@ -321,10 +344,10 @@ hl.bind(
 -- mpv: pause every running mpv at once (O: right-hand key, layer-safe per the
 -- QMK rule; script: ~/.local/bin/mpv-pause-all, sockets from mpv's
 -- scripts/auto-ipc.lua)
--- hl.bind("SUPER + grave", function()
--- 	hl.dispatch(hl.dsp.focus({ workspace = workspace_in_group(1) }))
--- 	hl.exec_cmd("mpv-pause-all")
--- end, { description = "mpv: pause all instances, jump to workspace 1 in group" })
+hl.bind("SUPER + ALT + grave", function()
+	hl.dispatch(hl.dsp.focus({ workspace = workspace_in_group(1) }))
+	hl.exec_cmd("mpv-pause-all")
+end, { description = "mpv: pause all instances, jump to workspace 1 in group" })
 
 -- Window-leader mode (SUPER+W -> encoder resize, mirroring neovim's <C-w>).
 -- Loaded last and guarded by pcall so an error in winmode.lua can never take
