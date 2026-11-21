@@ -3,7 +3,6 @@
 -- relied on the now-broken `hyprctl dispatch <name> <params>` form.)
 local M = {}
 
-
 -- The locked terminal scratchpad is launched with --title "terminal"; it is
 -- immune to move/resize. Match the stable initialTitle, not the live title
 -- (which is now dynamic: "terminal - <app>", driven by tmux set-titles).
@@ -130,7 +129,8 @@ function M.cycle_class_matches(next_)
 	-- Continue the burst only if the anchor holds and the set is unchanged
 	-- (same count AND every frozen address still present).
 	local seq = class_cycle_seq
-	if seq ~= nil
+	if
+		seq ~= nil
 		and seq.class == cur.class
 		and seq.ws_id == ws.id
 		and seq.last_addr == cur.address
@@ -144,7 +144,7 @@ function M.cycle_class_matches(next_)
 			if not present[addr] then
 				seq = nil
 				break
-				end
+			end
 		end
 	else
 		seq = nil
