@@ -48,6 +48,8 @@ hl.unbind("ALT + F4")
 
 -- hl.unbind("SUPER + Period")
 
+hl.unbind("SUPER + T")
+
 hl.unbind("SUPER + Tab")
 
 hl.unbind("SUPER + A")
@@ -237,5 +239,6 @@ hl.unbind("SUPER + P")
 hl.unbind("CTRL + SUPER + P")
 
 hl.unbind("SUPER + Semicolon")
+-- hl.unbind("SUPER + ALT + S")
 
 -- splitratio -> freed for hyprscratch obsidian vault

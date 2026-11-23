@@ -277,7 +277,7 @@ hl.bind(
 )
 
 -- Cycle panel family
-hl.bind("SUPER + ALT + Slash", hl.dsp.global("quickshell:panelFamilyCycle"))
+-- hl.bind("SUPER + ALT + Slash", hl.dsp.global("quickshell:panelFamilyCycle"))
 
 -- Voice typing (was: source ~/projects/voice-typing/hypr-binds.conf)
 -- big model (distil-large-v3 + small.en); moved here from the tail of
@@ -324,8 +324,7 @@ hl.bind(
 -- SUPER+ALT+S was "Window: Send to scratchpad" (hyprland/keybinds.lua);
 -- re-purposed per user instruction. Needs dwindle.preserve_split = true
 -- (already set globally).
-hl.unbind("SUPER + ALT + S")
-hl.bind("SUPER + ALT + S", hl.dsp.layout("togglesplit"), { description = "Dwindle: toggle split direction" })
+-- hl.bind("SUPER + ALT + S", hl.dsp.layout("togglesplit"), { description = "Dwindle: toggle split direction" })
 
 -- NOTE: SUPER+Tab used to ALSO bind quickshell:cyclenext here. Identical
 -- duplicate binds BOTH fire in 0.56 (no last-wins), so Super+Tab was
@@ -340,7 +339,7 @@ hl.bind(
 -- dlna video picker: ephemeral floating alacritty, fresh instance every
 -- press, dies after selection (window rule in custom/rules.lua)
 hl.bind(
-	"SUPER + ALT + T",
+	"SUPER + ALT + Y",
 	hl.dsp.exec_cmd("alacritty --title dlna-picker -e dlna"),
 	{ description = "dlna: video picker" }
 )

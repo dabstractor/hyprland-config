@@ -46,8 +46,12 @@ local function resize_if_ok(dx, dy)
 	-- Clamp against sub-zero sizes (Hyprland doesn't guard resizeactive).
 	if w ~= nil then
 		local cur_x, cur_y = w.size.x, w.size.y
-		if dx < 0 and cur_x + dx < 0 then dx = -cur_x end
-		if dy < 0 and cur_y + dy < 0 then dy = -cur_y end
+		if dx < 0 and cur_x + dx < 0 then
+			dx = -cur_x
+		end
+		if dy < 0 and cur_y + dy < 0 then
+			dy = -cur_y
+		end
 	end
 	hl.dispatch(hl.dsp.window.resize({ x = dx, y = dy, relative = true }))
 end
@@ -233,6 +237,15 @@ hl.bind("period", function()
 		arm_timeout()
 	end
 end, { repeating = true, non_consuming = true })
+
+hl.bind("s", function()
+	if current_mode == "resize" then
+		hl.dispatch(hl.dsp.layout("togglesplit"))
+		exit_mode()
+	else
+		return { ok = false }
+	end
+end, { description = "Dwindle: toggle split direction", repeating = false, auto_consuming = true })
 
 -- ---- Escape exits any mode (non_consuming so normal Escape still reaches apps) ----
 hl.bind("escape", function()
