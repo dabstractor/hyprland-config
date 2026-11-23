@@ -137,22 +137,6 @@ hl.window_rule({
 	move = { "0.4%", "1%" },
 })
 
--- Figma (title match) — centered.
-hl.window_rule({
-	match = { title = "^Figma$" },
-	float = true,
-	size = { "3560", "2060" },
-	center = true,
-})
-
--- Figma (class match).
-hl.window_rule({
-	match = { class = "^figma-linux$" },
-	float = true,
-	size = { "3560", "2060" },
-	center = true,
-})
-
 -- Steam apps — fullscreen.
 hl.window_rule({ match = { class = "^steam_app.*" }, fullscreen = true })
 -- Looking Glass client (VM display passthrough) — always true fullscreen.
