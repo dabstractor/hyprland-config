@@ -78,6 +78,7 @@ hl.config({
 			enabled = true,
 			xray = true,
 			special = false,
+			new_optimizations = true,
 			size = 10,
 			passes = 3,
 			brightness = 1,
@@ -94,7 +95,7 @@ hl.config({
 			enabled = true,
 			range = 20,
 			offset = { 0, 2 },
-			render_power = 10,
+			render_power = 4,
 			color = "rgba(00000020)",
 		},
 		-- Dim
@@ -154,7 +155,7 @@ hl.curve("stall", {
 hl.animation({
 	leaf = "windowsIn",
 	enabled = true,
-	speed = 1.5,
+	speed = 3,
 	bezier = "emphasizedDecel",
 	style = "popin 80%",
 })
@@ -167,7 +168,7 @@ hl.animation({
 hl.animation({
 	leaf = "windowsOut",
 	enabled = true,
-	speed = 1.5,
+	speed = 2,
 	bezier = "emphasizedDecel",
 	style = "popin 90%",
 })

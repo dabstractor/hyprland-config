@@ -18,7 +18,7 @@
 -- (verify hyprpm.toml commit_pins has a pin for the new Hyprland commit,
 -- and check out that pin, before building)
 
-hl.plugin.load(HOME .. "/.local/share/hypredging/build/hypredging.so")
+-- hl.plugin.load(HOME .. "/.local/share/hypredging/build/hypredging.so")
 
 -- Options (both optional; upstream defaults are 0 and 350):
 --   edge_delay_ms  — dwell time at an edge before switching workspaces
@@ -26,11 +26,11 @@ hl.plugin.load(HOME .. "/.local/share/hypredging/build/hypredging.so")
 --                    against a screen edge doesn't trigger a switch)
 --   rearm_delay_ms — cooldown before the entry edge can switch back
 --                    (also needs 96 logical px of inward pointer movement)
-hl.config({
-	plugin = {
-		hypredging = {
-			edge_delay_ms = 300,
-			rearm_delay_ms = 350,
-		},
-	},
-})
+-- hl.config({
+-- 	plugin = {
+-- 		hypredging = {
+-- 			edge_delay_ms = 300,
+-- 			rearm_delay_ms = 350,
+-- 		},
+-- 	},
+-- })
