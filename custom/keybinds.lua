@@ -23,7 +23,7 @@ local move_if_ok = win.move_if_ok
 local move_or_focus = win.move_or_focus
 local cycle_fs_aware = win.cycle_fs_aware
 local cycle_class_matches = win.cycle_class_matches
-local reset_class_cycle = win.reset_class_cycle
+local reset_cycle_bursts = win.reset_cycle_bursts
 local zoomfunction = win.zoomfunction
 local carry_window = ws.carry_window
 local inject_workspace = ws.inject_workspace
@@ -72,7 +72,10 @@ hl.bind("CTRL + SUPER + L", hl.dsp.focus({ direction = "right" }))
 hl.bind("CTRL + SUPER + K", hl.dsp.focus({ direction = "up" }))
 hl.bind("CTRL + SUPER + J", hl.dsp.focus({ direction = "down" }))
 
--- Cycle windows (history-based, like Alt+Tab). Implementation (fullscreen-
+-- Cycle windows (history-based, like Alt+Tab): native workspace cycle while
+-- the workspace has 2+ windows; with a lone window it falls back to an MRU
+-- ring across the other normal workspaces (frozen for the Super-held burst;
+-- special-workspace windows are never targets). Implementation (fullscreen-
 -- aware: the window we land on inherits the fullscreen/maximized state of the
 -- one we left) lives in custom/lib/windows.lua.
 hl.bind("SUPER + Tab", function()
@@ -82,9 +85,10 @@ hl.bind("SUPER + SHIFT + Tab", function()
 	cycle_fs_aware(false)
 end)
 
--- Cycle same-class windows on the current workspace (macOS Cmd+` style:
--- iterate the focused app's windows only). Impl: cycle_class_matches in
--- custom/lib/windows.lua.
+-- Cycle same-class windows (macOS Cmd+` style: iterate the focused app's
+-- windows only): same-class siblings on the workspace when one exists, else
+-- same-class windows on the other normal workspaces -- never unrelated
+-- windows. Impl: cycle_class_matches in custom/lib/windows.lua.
 hl.bind("SUPER + grave", function()
 	cycle_class_matches(true)
 end, { description = "Focus: next window of same app (workspace)" })
@@ -92,16 +96,16 @@ hl.bind("SUPER + SHIFT + grave", function()
 	cycle_class_matches(false)
 end, { description = "Focus: previous window of same app (workspace)" })
 
--- End the same-app cycling burst when Super is released (macOS Cmd+` style:
+-- End the Tab/grave cycling bursts when Super is released (macOS Cmd+` style:
 -- releasing the mod restarts the list on the next press). The SUPER+SUPER_L/R
 -- slots were reclaimed from the end4 launcher in custom/unbinds.lua. These
 -- fire on mod-key RELEASE only, and transparent keeps them live mid-burst.
 hl.bind("SUPER + SUPER_L", function()
-	reset_class_cycle()
-end, { release = true, transparent = true, description = "Focus: end same-app cycle burst" })
+	reset_cycle_bursts()
+end, { release = true, transparent = true, description = "Focus: end cycle bursts (Tab/grave)" })
 hl.bind("SUPER + SUPER_R", function()
-	reset_class_cycle()
-end, { release = true, transparent = true, description = "Focus: end same-app cycle burst" })
+	reset_cycle_bursts()
+end, { release = true, transparent = true, description = "Focus: end cycle bursts (Tab/grave)" })
 
 -- Move windows (tiled) / Focus windows (floating)
 hl.bind("CTRL + SUPER + mouse_down", function()
