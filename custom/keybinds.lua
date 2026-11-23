@@ -234,6 +234,12 @@ end, { repeating = true, description = "Screen: Zoom in" })
 -- Launcher
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("vicinae toggle"))
 
+-- Terminal
+
+hl.bind(
+	"ALT + SUPER + T",
+	hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh 'kitty -1' 'alacritty' 'foot' 'ghostty'")
+)
 -- Super + left-drag to move (float) windows. This is an end4 default
 -- (hyprland/keybinds.lua binds SUPER+mouse:272 -> window.drag), but
 -- unbinds.lua clears the whole SUPER+mouse:* namespace to reclaim it; re-bind

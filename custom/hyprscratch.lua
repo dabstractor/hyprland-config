@@ -47,7 +47,11 @@ local scratchpads = {
 	-- ChatGPT title = its initialTitle (www.chatgpt.com_/), NOT "ChatGPT - Brave".
 	{ key = "SUPER + A", name = "Claude", title = "Claude" },
 	{ key = "ALT + SUPER + A", name = "ChatGPT", title = "www.chatgpt.com_/" },
-	{ key = "CTRL + SUPER + A", name = "AI_Studio_Profile_0", title = "brave-mojogeknlbnppmajemmkcfkilgaapppk-Profile_0" },
+	{
+		key = "CTRL + SUPER + A",
+		name = "AI_Studio_Profile_0",
+		title = "brave-mojogeknlbnppmajemmkcfkilgaapppk-Profile_0",
+	},
 	-- AI_Studio_Profile_1 (key SUPER+SHIFT+ALT+A?) lives only in hyprscratch.conf for now.
 
 	-- Obsidian (group Semicolon: neovide main, GUI member)
@@ -59,17 +63,21 @@ local scratchpads = {
 	{ key = "SUPER + E", name = "chars", title = "chars" },
 
 	-- Looking Glass: start the qmk-win VM if it's down, then attach.
-	{ key = "SUPER + R", name = "Looking_Glass", title = "looking-glass-client",
-		pre = os.getenv("HOME") .. "/.config/hypr/custom/scripts/ensure-qmk-win.sh" },
-
-	-- Figma: Electron reshapes after map -- re-assert geometry 0.5s after show.
-	{ key = "SUPER + ALT + F", name = "Figma", title = "figma-linux",
-		settle = { delay = 500, w = 3560, h = 2060 } },
+	{
+		key = "SUPER + R",
+		name = "Looking_Glass",
+		title = "looking-glass-client",
+		pre = os.getenv("HOME") .. "/.config/hypr/custom/scripts/ensure-qmk-win.sh",
+	},
 
 	-- YouTube Music: redraw only on FIRST launch (40%/60% of the monitor), so
 	-- manual resizes survive later toggles.
-	{ key = "SUPER + Y", name = "YouTube_Music", title = "YouTube Music",
-		settle_cold = { delay = 500, w = 0.40, h = 0.60 } },
+	{
+		key = "SUPER + Y",
+		name = "YouTube_Music",
+		title = "YouTube Music",
+		settle_cold = { delay = 500, w = 0.40, h = 0.60 },
+	},
 }
 
 require("custom.lib.hyprscratch").install(scratchpads)
@@ -89,11 +97,27 @@ require("custom.lib.hyprscratch").install(scratchpads)
 -- when a special exists -- none are created eagerly. Keep in sync with the
 -- scratchpad names in ~/.config/hypr/hyprscratch.conf.
 local PERSISTENT_SPECIALS = {
-	"terminal", "Looking_Glass", "btop", "Calculator", "ClickUp", "Figma",
-	"Signal", "Mattermost", "Docmost", "Jitsi_Meet", "YouTube_Music",
-	"Zoho_Mail", "Gmail_Profile_0", "Gmail_Profile_4", "AI_Studio_Profile_0",
-	"AI_Studio_Profile_1", "ChatGPT", "Claude", "neovide-obsidian-vault",
-	"obsidian", "cliphist", "chars",
+	"terminal",
+	"Looking_Glass",
+	"Calculator",
+	"ClickUp",
+	"Figma",
+	"Signal",
+	"Mattermost",
+	"Docmost",
+	"Jitsi_Meet",
+	"YouTube_Music",
+	"Zoho_Mail",
+	"Gmail_Profile_0",
+	"Gmail_Profile_4",
+	"AI_Studio_Profile_0",
+	"AI_Studio_Profile_1",
+	"ChatGPT",
+	"Claude",
+	"neovide-obsidian-vault",
+	"obsidian",
+	"cliphist",
+	"chars",
 }
 for _, name in ipairs(PERSISTENT_SPECIALS) do
 	hl.workspace_rule({ workspace = "special:" .. name, persistent = true })
