@@ -4,10 +4,24 @@
 -- jq.)
 local M = {}
 
+-- Hyprland >= 0.57: special workspaces have no numeric id (ws.id == nil,
+-- ws.special == true), and hl.get_workspaces() returns them alongside the
+-- numbered ones. The helpers below operate on the numbered-workspace ladder
+-- only, so filter specials out before touching ws.id anywhere.
+local function regular_workspaces()
+	local out = {}
+	for _, ws in ipairs(hl.get_workspaces()) do
+		if ws.id ~= nil and not ws.special then
+			table.insert(out, ws)
+		end
+	end
+	return out
+end
+
 -- First workspace id >= start_id that does not exist (the "gap").
 local function first_empty_workspace(start_id)
 	local occupied = {}
-	for _, ws in ipairs(hl.get_workspaces()) do
+	for _, ws in ipairs(regular_workspaces()) do
 		occupied[ws.id] = true
 	end
 	local gap = start_id
@@ -23,7 +37,7 @@ end
 local function shift_workspaces_up(lo)
 	local gap = first_empty_workspace(lo)
 	local snapshot = {}
-	for _, ws in ipairs(hl.get_workspaces()) do
+	for _, ws in ipairs(regular_workspaces()) do
 		if ws.id >= lo and ws.id < gap then
 			local addrs = {}
 			for _, w in ipairs(ws:get_windows()) do
@@ -55,14 +69,15 @@ end
 -- (Was: custom/scripts/delete_workspace.sh.)
 function M.delete_workspace()
 	local aws = hl.get_active_workspace()
-	if not aws then
+	-- No-op on special workspaces (no numeric id to shift around in 0.57+).
+	if not aws or aws.id == nil then
 		return
 	end
 	local active_id = aws.id
 	local shift_start = active_id + 1
 
 	local to_shift = {}
-	for _, ws in ipairs(hl.get_workspaces()) do
+	for _, ws in ipairs(regular_workspaces()) do
 		if ws.id >= shift_start and ws.windows > 0 then
 			local addrs = {}
 			for _, w in ipairs(ws:get_windows()) do
@@ -92,7 +107,9 @@ end
 -- by pushing everything else on it up by one. (Was: inject_workspace.sh.)
 function M.inject_workspace(mode)
 	local aw = hl.get_active_window()
-	if not aw or not aw.workspace then
+	-- No-op when the active window sits on a special workspace: it has no
+	-- numeric id since 0.57, so "before/after" has no anchor.
+	if not aw or not aw.workspace or aw.workspace.id == nil then
 		return
 	end
 	local active_ws = aw.workspace
@@ -101,7 +118,7 @@ function M.inject_workspace(mode)
 
 	if mode == "after" then
 		local target = active_id + 1
-		for _, ws in ipairs(hl.get_workspaces()) do
+		for _, ws in ipairs(regular_workspaces()) do
 			if ws.id == target and ws.windows > 0 then
 				shift_workspaces_up(target)
 				break
