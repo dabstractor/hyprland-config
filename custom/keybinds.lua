@@ -262,8 +262,8 @@ end)
 hl.bind("SUPER + SHIFT + Delete", hl.dsp.exec_cmd("systemctl suspend || loginctl suspend"), { locked = true })
 
 -- Timewarrior
-hl.bind("SUPER + g", hl.dsp.global("quickshell:timewarriorStartOrStop"))
-hl.bind("SUPER + ALT + g", hl.dsp.global("quickshell:timewarriorEditTags"))
+hl.bind("SUPER + t", hl.dsp.global("quickshell:timewarriorStartOrStop"))
+hl.bind("SUPER + CTRL + t", hl.dsp.global("quickshell:timewarriorEditTags"))
 
 -- Brave profiles
 -- SUPER+P: default launch (Profile 0, "Dmanke main")
@@ -345,7 +345,7 @@ hl.bind(
 -- dlna video picker: ephemeral floating alacritty, fresh instance every
 -- press, dies after selection (window rule in custom/rules.lua)
 hl.bind(
-	"SUPER + ALT + Y",
+	"SUPER + ALT + V",
 	hl.dsp.exec_cmd("alacritty --title dlna-picker -e dlna"),
 	{ description = "dlna: video picker" }
 )
