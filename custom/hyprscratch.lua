@@ -36,7 +36,8 @@ local scratchpads = {
 	{ key = "SUPER + M", name = "Mattermost", title = "Mattermost" },
 	{ key = "ALT + SUPER + M", name = "Signal", title = "Signal" },
 
-	{ key = "SUPER + V", name = "Jitsi_Meet", title = "Jitsi Meet" },
+	-- { key = "SUPER + V", name = "Jitsi_Meet", title = "Jitsi Meet" },
+	{ key = "SUPER + V", name = "limoni-voice", title = "limoni-voice" },
 
 	-- Mail (group I: Gmail Profile 0 main; Gmail 4 + Zoho members)
 	{ key = "SUPER + I", name = "Gmail_Profile_0", title = "brave-mail.google.com__-Profile_0" },
@@ -114,6 +115,7 @@ local PERSISTENT_SPECIALS = {
 	"AI_Studio_Profile_1",
 	"ChatGPT",
 	"Claude",
+	"limoni-voice",
 	"neovide-obsidian-vault",
 	"obsidian",
 	"cliphist",
