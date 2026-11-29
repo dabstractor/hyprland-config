@@ -287,6 +287,7 @@ hl.bind(
 
 -- Voice typing (was: source ~/projects/voice-typing/hypr-binds.conf)
 -- big model (distil-large-v3 + small.en); moved here from the tail of
+--
 -- hyprland/keybinds.lua (end4 dir).
 hl.bind(
 	"CTRL + SUPER + ALT + D",
@@ -313,6 +314,21 @@ hl.bind(
 			.. 'XDG_RUNTIME_DIR="$RD" /home/dustin/projects/voice-typing/.venv/bin/voicectl toggle-lite'
 	)
 ) -- little/lite model (small.en only)
+-- Block mode (2026-11-27): nothing is typed while you speak; the finished sentence is
+-- entered ONCE at utterance end. Same daemon/models as the two binds above — the output
+-- mode is chosen per armed session by the command suffix, so all three coexist. Same robust
+-- wrapper as the SUPER + ALT + D bind (daemon up, pinned runtime dir, socket wait).
+hl.bind(
+	"CTRL + SUPER + D",
+	hl.dsp.exec_cmd(
+		'RD="/run/user/$(id -u)"; '
+			.. 'XDG_RUNTIME_DIR="$RD" systemctl --user start voice-typing.service; '
+			.. 'S="$RD/voice-typing/control.sock"; i=0; '
+			.. 'while [ "$i" -lt 50 ] && [ ! -S "$S" ]; do sleep 0.1; i=$((i+1)); done; '
+			.. 'XDG_RUNTIME_DIR="$RD" /home/dustin/projects/voice-typing/.venv/bin/voicectl toggle-block'
+	),
+	{ description = "Voice: Toggle dictation — block mode (whole sentence at the end)" }
+) -- block mode (no live partials)
 
 -- SUPER+E is the terminal charpick scratchpad (chars, bound in
 -- custom/hyprscratch.lua). The Quickshell GUI emoji picker stays reachable

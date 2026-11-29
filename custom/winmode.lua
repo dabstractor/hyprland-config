@@ -238,7 +238,7 @@ hl.bind("period", function()
 	end
 end, { repeating = true, non_consuming = true })
 
-hl.bind("s", function()
+hl.bind("backslash", function()
 	if current_mode == "resize" then
 		hl.dispatch(hl.dsp.layout("togglesplit"))
 		exit_mode()
