@@ -5,6 +5,10 @@
 -- + refresh-pointer-focus.sh). Registered at parse time via top-level hl.on.
 pcall(require, "custom.pointer-focus")
 
+-- Suspend the anti-flashbang screen shader while screenshot/selection overlays
+-- (quickshell region selector, slurp) are up, so they don't get grayed out.
+pcall(require, "custom.anti-flashbang")
+
 -- Activity-following singletons: ANY activity in THIS session re-homes
 -- the user-global services (hyprscratch, launcher spawn routing) here via
 -- session-steal — focus changes of any kind (click/hover/cycle/alt-tab),
