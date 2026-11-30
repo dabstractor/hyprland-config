@@ -89,7 +89,7 @@ hl.config({
 		gaps_in = 2,
 		gaps_out = 2,
 		border_size = 2,
-		no_focus_fallback = true,
+		no_focus_fallback = false,
 		-- stop movefocus at the screen edge instead of wrapping
 	},
 })
@@ -111,7 +111,7 @@ hl.config({
 	decoration = {
 		rounding = 8,
 		blur = {
-			new_optimizations = false, -- disable blur caching; always re-sample background (NVIDIA damage-tracking workaround)
+			new_optimizations = true, -- disable blur caching; always re-sample background (NVIDIA damage-tracking workaround)
 		},
 	},
 })
@@ -144,19 +144,21 @@ hl.config({
 
 hl.config({
 	misc = {
-		focus_on_activate = false,
+		focus_on_activate = true,
 	},
 })
 
 hl.config({
 	input = {
-		repeat_rate = 15,
-		repeat_delay = 200,
+		repeat_rate = 40,
+		repeat_delay = 180,
 		kb_options = "fkeys:basic_13-24",
 
 		follow_mouse = 2,
-		float_switch_override_focus = 0,
+		mouse_refocus = false,
+		float_switch_override_focus = 2,
 		off_window_axis_events = 2,
+		special_fallthrough = 1,
 	},
 })
 
@@ -172,7 +174,7 @@ hl.device({
 
 hl.device({
 	name = "dabstractor-dactyl-manuform-(5x7-1)-mouse",
-	sensitivity = 0.4,
+	sensitivity = 0.1,
 })
 
 hl.config({
@@ -189,7 +191,7 @@ hl.config({
 hl.animation({
 	leaf = "workspaces",
 	enabled = true,
-	speed = 4,
+	speed = 3,
 	bezier = "menu_decel",
 	style = "slide",
 })
