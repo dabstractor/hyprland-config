@@ -50,10 +50,10 @@ hl.on("hyprland.start", function()
 		solo = "~/.config/hypr/custom/scripts/nested-solo.sh && "
 	end
 
-	hl.exec_cmd("hyprscratch init clean spotless")
 	hl.exec_cmd("~/.config/hypr/scripts/autostart.sh")
 	hl.exec_cmd(solo .. "~/.config/hypr/scripts/clipboard-sync.sh")
 	hl.exec_cmd("kanshi")
+
 	if IS_VNC_SESSION then
 		-- VNC/headless instance: explicit locator list only (see
 		-- hyprland/execs.lua for why --all is forbidden here).

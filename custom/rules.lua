@@ -183,20 +183,24 @@ end)
 -- terminal scratchpad is visible, and let lone windows focus normally when it
 -- is hidden. So this is a NAMED rule toggled at runtime via :set_enabled().
 --
--- `term_focus_guard` is a GLOBAL (no `local`) so custom/hyprscratch.lua can
--- flip it from the Alt+Space terminal toggle. Initial state mirrors the
--- terminal's current visibility (correct across reloads too).
-term_focus_guard = hl.window_rule({
+-- The rule has to follow the terminal for the whole session, not just at load:
+-- until 2026-11-30 it was set once here and again by the Alt+Space toggle in
+-- custom/lib/hyprscratch.lua, which is no longer loaded, so it latched at
+-- whatever the last reload saw (armed forever = nothing focuses anywhere;
+-- disarmed forever = any new window focuses and spotless hides the terminal).
+--
+-- `local` is enough: everything that touches it lives in this chunk.
+local term_focus_guard = hl.window_rule({
 	name = "term-focus-guard",
 	match = { class = ".*" },
 	no_initial_focus = true,
 })
 
-do
-	local term_visible = false
+-- Is the floating terminal scratchpad currently shown on a normal workspace?
+-- (hyprscratch parks a hidden scratchpad on a special workspace.) Matches the
+-- stable creation-time initial_title, NOT the live tmux-driven title.
+local function visible_terminal()
 	for _, w in ipairs(hl.get_windows()) do
-		-- Match the stable initialTitle, not the live title (now dynamic: see
-		-- custom/hyprscratch.lua). Keeps the guard in the right state across reloads.
 		if
 			w.initial_title == "terminal"
 			and w.mapped
@@ -204,12 +208,49 @@ do
 			and not w.workspace.special
 			and w.workspace.id > 0
 		then
-			term_visible = true
-			break
+			return w
 		end
 	end
-	term_focus_guard:set_enabled(term_visible)
+	return nil
 end
+
+local function terminal_visible()
+	return visible_terminal() ~= nil
+end
+
+-- hyprscratch shows/hides the pad with a silent workspace move (verified on
+-- 0.57.2: both directions emit window.move_to_workspace), so re-derive the
+-- guard from actual window state on every event that can change the answer.
+-- The slow repeat is a safety net for any path that moves the pad without an
+-- event; it only writes when the state is actually wrong.
+local function sync_term_focus_guard()
+	local want = terminal_visible()
+	if term_focus_guard:is_enabled() ~= want then
+		term_focus_guard:set_enabled(want)
+	end
+end
+
+sync_term_focus_guard()
+
+-- A new FLOATING window maps above everything, focused or not (verified on
+-- 0.57.2 by sampling the pixel under the newcomer). Keep the terminal on top
+-- of it: raising the active window does not move focus (verified), and the
+-- active window is still the terminal because the guard denied the newcomer
+-- its initial focus. Only raise when that actually holds.
+hl.on("window.open", function(w)
+	sync_term_focus_guard() -- also covers the terminal's own cold launch
+	local term = visible_terminal()
+	if w and w.floating and term and tostring(w.address) ~= tostring(term.address) then
+		local active = hl.get_active_window()
+		if active and tostring(active.address) == tostring(term.address) then
+			hl.dispatch(hl.dsp.window.bring_to_top())
+		end
+	end
+end)
+hl.on("window.move_to_workspace", sync_term_focus_guard) -- show / hide / clean
+hl.on("window.close", sync_term_focus_guard)
+hl.on("window.destroy", sync_term_focus_guard)
+hl.timer(sync_term_focus_guard, { timeout = 500, type = "repeat" })
 
 -- dlna video picker — ephemeral floating terminal, same geometry the old
 -- hyprscratch scratchpad used (60%x80% at 20%/10%)
