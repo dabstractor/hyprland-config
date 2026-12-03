@@ -142,12 +142,7 @@ end
 -- the stepped index.
 local function burst_step(seq, cur, candidates, anchor_ok, next_)
 	local ring, idx
-	if
-		seq ~= nil
-		and anchor_ok
-		and seq.last_addr == cur.address
-		and #seq.ring == #candidates + 1
-	then
+	if seq ~= nil and anchor_ok and seq.last_addr == cur.address and #seq.ring == #candidates + 1 then
 		local present = {}
 		present[cur.address] = true
 		for _, w in ipairs(candidates) do
