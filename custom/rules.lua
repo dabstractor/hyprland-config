@@ -39,103 +39,95 @@ hl.window_rule({ match = { title = "^DevTools" }, tile = true })
 -- and used the brittle `100%-400px` form, which never parsed -- landing it
 -- centered. No show-time move is needed; the position set here persists across
 -- hyprscratch show/hide (which only re-applies float+size, keeping top-left).
-hl.window_rule({
-	match = { title = "^(Calculator)$" },
-	float = true,
-	size = { "400", "600" },
-	move = { "monitor_w - window_w - monitor_w * 0.02", "monitor_h - window_h - monitor_h * 0.05" },
-})
-
--- ClickUp (title match).
-hl.window_rule({
-	match = { title = "^ClickUp$" },
-	float = true,
-	size = { "49%", "98%" },
-	move = { "0.4%", "1%" },
-})
-
--- Mattermost.
-hl.window_rule({
-	match = { title = "^Mattermost$" },
-	float = true,
-	size = { "80%", "80%" },
-	center = true,
-})
-
--- Jitsi Meet.
-hl.window_rule({
-	match = { title = "^Jitsi Meet" },
-	float = true,
-	size = { "100%", "100%" },
-	center = true,
-})
-
--- Zoho Mail.
-hl.window_rule({
-	match = { title = "^Zoho Mail$" },
-	float = true,
-	size = { "60%", "80%" },
-	center = true,
-})
-
--- Gmail (both profiles; same geometry as Zoho Mail). These are --app=URL
--- windows, so match on class: Brave derives a stable app_id from the URL +
--- profile directory (brave-mail.google.com__-Profile_0 / -Profile_4), while the
--- title is dynamic ("Inbox - ... - Gmail"). See hyprscratch.conf Gmail_Profile_*.
-hl.window_rule({
-	match = { class = "^brave-mail\\.google\\.com__-Profile_[04]$" },
-	float = true,
-	size = { "60%", "80%" },
-	center = true,
-})
-
--- ChatGPT.
-hl.window_rule({
-	match = { title = "www.chatgpt.com_/" },
-	float = true,
-	size = { "80%", "99.5%" },
-	move = { "0%", "-1.2%" },
-})
-
--- Claude.
-hl.window_rule({
-	match = { title = "^Claude" },
-	float = true,
-	size = { "80%", "99.5%" },
-	move = { "0%", "-1.2%" },
-})
-
--- Google AI Studio.
-hl.window_rule({
-	match = { title = "^Google AI Studio" },
-	float = true,
-	size = { "80%", "99.5%" },
-	move = { "0%", "-1.2%" },
-})
-
--- Docmost.
-hl.window_rule({
-	match = { title = "^Docmost" },
-	float = true,
-	size = { "80%", "99.5%" },
-	move = { "0%", "-1.2%" },
-})
-
--- YouTube Music.
-hl.window_rule({
-	match = { title = "^YouTube Music" },
-	float = true,
-	size = { "40%", "60%" },
-	center = true,
-})
-
--- ClickUp (class match).
-hl.window_rule({
-	match = { class = "^ClickUp$" },
-	float = true,
-	size = { "49%", "98%" },
-	move = { "0.4%", "1%" },
-})
+-- hl.window_rule({
+-- 	match = { title = "^(Calculator)$" },
+-- 	float = true,
+-- 	size = { "400", "600" },
+-- 	move = { "monitor_w - window_w - monitor_w * 0.02", "monitor_h - window_h - monitor_h * 0.05" },
+-- })
+--
+-- -- ClickUp (title match).
+-- hl.window_rule({
+-- 	match = { title = "^ClickUp$" },
+-- 	float = true,
+-- 	size = { "49%", "98%" },
+-- 	move = { "0.4%", "1%" },
+-- })
+--
+-- -- Mattermost.
+-- hl.window_rule({
+-- 	match = { title = "^Mattermost$" },
+-- 	float = true,
+-- 	size = { "80%", "80%" },
+-- 	center = true,
+-- })
+--
+-- -- Jitsi Meet.
+-- hl.window_rule({
+-- 	match = { title = "^Jitsi Meet" },
+-- 	float = true,
+-- 	size = { "100%", "100%" },
+-- 	center = true,
+-- })
+--
+-- -- Zoho Mail.
+-- hl.window_rule({
+-- 	match = { title = "^Zoho Mail$" },
+-- 	float = true,
+-- 	size = { "60%", "80%" },
+-- 	center = true,
+-- })
+--
+-- -- Gmail (both profiles; same geometry as Zoho Mail). These are --app=URL
+-- -- windows, so match on class: Brave derives a stable app_id from the URL +
+-- -- profile directory (brave-mail.google.com__-Profile_0 / -Profile_4), while the
+-- -- title is dynamic ("Inbox - ... - Gmail"). See hyprscratch.conf Gmail_Profile_*.
+-- hl.window_rule({
+-- 	match = { class = "^brave-mail\\.google\\.com__-Profile_[04]$" },
+-- 	float = true,
+-- 	size = { "60%", "80%" },
+-- 	center = true,
+-- })
+--
+-- -- ChatGPT.
+-- -- hl.window_rule({
+-- -- 	match = { title = "www.chatgpt.com_/" },
+-- -- 	float = true,
+-- -- 	size = { "80%", "99.5%" },
+-- -- 	move = { "0%", "-1.2%" },
+-- -- })
+--
+-- -- Claude.
+-- hl.window_rule({
+-- 	match = { title = "^Claude" },
+-- 	float = true,
+-- 	size = { "80%", "99.5%" },
+-- 	move = { "0%", "-1.2%" },
+-- })
+--
+-- -- Google AI Studio.
+-- -- hl.window_rule({
+-- -- 	match = { title = "^Google AI Studio" },
+-- -- 	float = true,
+-- -- 	size = { "80%", "99.5%" },
+-- -- move = { "0%", "-1.2%" },
+-- -- })
+--
+-- -- -- YouTube Music.
+-- -- hl.window_rule({
+-- -- 	match = { title = "^YouTube Music" },
+-- -- 	float = true,
+-- -- 	size = { "40%", "60%" },
+-- -- 	center = true,
+-- -- })
+--
+-- -- ClickUp (class match).
+-- hl.window_rule({
+-- 	match = { class = "^ClickUp$" },
+-- 	float = true,
+-- 	size = { "49%", "98%" },
+-- 	move = { "0.4%", "1%" },
+-- })
 
 -- Steam apps — fullscreen.
 hl.window_rule({ match = { class = "^steam_app.*" }, fullscreen = true })
@@ -150,9 +142,9 @@ hl.window_rule({ match = { class = "^steam.*app.*" }, fullscreen = true })
 hl.window_rule({ match = { class = ".*nngceckbapebfimnlniiiahkandclblb.*" }, float = true })
 hl.window_rule({ match = { title = "Bitwarden" }, size = { "200", "400" } })
 
--- pgmodeler.
-hl.window_rule({ match = { class = "^pgmodeler$" }, float = true })
-hl.window_rule({ match = { title = "^pgModeler  - .*" }, tile = true })
+-- -- pgmodeler.
+-- hl.window_rule({ match = { class = "^pgmodeler$" }, float = true })
+-- hl.window_rule({ match = { title = "^pgModeler  - .*" }, tile = true })
 
 -- swayimg - always open fullscreen.
 -- NOTE: the naive static rule `hl.window_rule({ match = { class = "^swayimg$" },

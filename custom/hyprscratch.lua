@@ -1,4 +1,4 @@
--- ═══════════════════════════════════════════════════════════════════════════
+-- a══════════════════════════════════════════════════════════════════════════
 -- SCRATCHPADS
 -- ═══════════════════════════════════════════════════════════════════════════
 
@@ -6,6 +6,21 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprscratch init clean spotless")
 end)
 
+hl.window_rule({
+	name = "BrowsersBehavingBadly",
+	match = { initial_class = "^brave-\\D{10,}-Profile_\\d+|Claude$" },
+	float = true,
+})
+
+-- ClickUp
+hl.bind(
+	"SUPER + U",
+	hl.dsp.exec_cmd(
+		"hyprscratch ClickUp '[size monitor_w*0.90 montor_h*0.60] brave --profile-directory=Profile\\ 0 --app-id=edcmabgkbicempmpgmniellhbjopafjh --remote-debugging-port=9692' persist lazy"
+	)
+)
+
+-- Terminal
 hl.bind(
 	"ALT + Space",
 	hl.dsp.exec_cmd(
@@ -13,58 +28,79 @@ hl.bind(
 	)
 )
 
+-- BTOP
 hl.bind(
 	"SUPER + B",
 	hl.dsp.exec_cmd(
 		"hyprscratch btop '[float;size (monitor_w*0.62) (monitor_h*0.62);center] kitty --title btop -e btop' persist sticky"
 	)
 )
+
+-- Calculator
 hl.bind(
-	"ALT + SUPER + C",
-	hl.dsp.exec_cmd("hyprscratch Calculator '[float;size 400px 600px] /usr/bin/gnome-calculator' lazy shiny")
-)
-hl.bind(
-	"SUPER + U",
+	"SUPER + C",
 	hl.dsp.exec_cmd(
-		"hyprscratch ClickUp 'brave --profile-directory=Profile\\ 0 --app-id=edcmabgkbicempmpgmniellhbjopafjh --remote-debugging-port=9692' persist lazy"
+		"hyprscratch Calculator '[float 1;size 400px 600px;move (monitor_w-window_w-monitor_w*0.02) (monitor_h-window_h-monitor_h*0.05)] /usr/bin/gnome-calculator' lazy shiny"
 	)
 )
+
+-- Mattermost
 hl.bind(
 	"SUPER + M",
 	hl.dsp.exec_cmd(
-		"hyprscratch brave-fjfnihdkbmkholglpghpnmnbijmeedij-Profile_0 '[float;size (monitor_w*0.8) (monitor_h*0.8);center] brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist"
+		"hyprscratch Mattermost '[float;size (monitor_w*0.8) (monitor_h*0.8); center;] brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist"
 	)
 )
+
+-- Signal Desktop
 hl.bind(
 	"ALT + SUPER + M",
 	hl.dsp.exec_cmd(
 		"hyprscratch Signal '[float;size (monitor_w*0.42) (monitor_h*0.42);center] signal-desktop' persist lazy shiny"
 	)
 )
+
+-- YouTube Music
 hl.bind(
 	"SUPER + Y",
 	hl.dsp.exec_cmd(
-		"hyprscratch 'YouTube Music' 'brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist lazy"
+		"hyprscratch brave-cinhimbnkkaeohfgghhklpknlkffjgod-Profile_0 '[float; size monitor_w*0.42 monitor_h*0.42;center] brave --profile-directory=Profile\\ 0 --app-id=cinhimbnkkaeohfgghhklpknlkffjgod --remote-debugging-port=9692' persist lazy"
 	)
 )
+
+-- Limoni-Voice chat
 hl.bind(
 	"SUPER + V",
 	hl.dsp.exec_cmd(
-		"hyprscratch limoni-voice '[float;size (monitor_w*0.4) (monitor_h*0.5);move (monitor_w*0.6) (monitor_h*0.6)] alacritty --title limoni-voice -e zsh -c limoni-voice' persist lazy shiny"
+		"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e zsh -c \"limoni-voice --lan-only --join hotbox --token itup\"' persist lazy"
 	)
 )
+
+-- Jitsi Meet
+hl.bind(
+	"CTRL + ALT + SUPER + V",
+	hl.dsp.exec_cmd(
+		"hyprscratch 'Jitsi Meet' '[float;size (monitor_w*0.8) (monitor_h*0.8);center] brave --profile-directory=Profile\\ 0 --app-id=foplpfnbfpoimnbjgapcnbbknadkhcje --remote-debugging-port=9692' persist lazy shiny"
+	)
+)
+
+-- dmanke@gmail
 hl.bind(
 	"SUPER + I",
 	hl.dsp.exec_cmd(
 		"hyprscratch brave-mail.google.com__-Profile_0 'brave --profile-directory=Profile\\ 0 --app=https://mail.google.com --remote-debugging-port=9692' persist lazy"
 	)
 )
+
+-- dustindschultz@gmail
 hl.bind(
 	"ALT + SUPER + I",
 	hl.dsp.exec_cmd(
 		"hyprscratch brave-mail.google.com__-Profile_4 'brave --profile-directory=Profile\\ 4 --app=https://mail.google.com --remote-debugging-port=9283' persist lazy"
 	)
 )
+
+-- dustin@mulletware Zoho
 hl.bind(
 	"CTRL + SUPER + I",
 	hl.dsp.exec_cmd(
@@ -72,6 +108,7 @@ hl.bind(
 	)
 )
 
+-- Special Char/Icon/Emoji picker
 hl.bind(
 	"SUPER + E",
 	hl.dsp.exec_cmd(
@@ -79,6 +116,7 @@ hl.bind(
 	)
 )
 
+-- Cliphist clipboard manager
 hl.bind(
 	"SUPER + Return",
 	hl.dsp.exec_cmd(
@@ -86,6 +124,7 @@ hl.bind(
 	)
 )
 
+-- Neovide Obsidian Vault
 hl.bind(
 	"SUPER + Semicolon",
 	hl.dsp.exec_cmd(
@@ -93,44 +132,53 @@ hl.bind(
 	)
 )
 
+-- Claude Desktop
 hl.bind(
 	"SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch Claude '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] claude-desktop' persist lazy"
+		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] claude-desktop' persist lazy"
 	)
 )
 
+-- ChatGPT (dmanke)
 hl.bind(
 	"ALT + SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch 'www.chatgpt.com_/' '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 4 --app=https://www.chatgpt.com --debugging-port=9283' persist lazy"
+		"hyprscratch 'brave-www.chatgpt.com__-Profile_4' '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 4 --app=https://www.chatgpt.com --debugging-port=9283' persist lazy"
 	)
 )
 
+-- ChatGPT (dustindschultz)
 hl.bind(
 	"CTRL + SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch 'www.chatgpt.com_/' '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 0 --app=https://www.chatgpt.com --remote-debugging-port=9692' persist lazy"
+		"hyprscratch 'brave-www.chatgpt.com__-Profile_0' '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 0 --app=https://www.chatgpt.com --remote-debugging-port=9692' persist lazy"
 	)
 )
 
+-- AI Studio (dmanke)
 hl.bind(
 	"CTRL + ALT + SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch brave-mojogeknlbnppmajemmkcfkilgaapppk-Profile_0 '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 0 --app-id=mojogeknlbnppmajemmkcfkilgaapppk --remote-debugging-port=9692' persist lazy"
+		"hyprscratch brave-gmnjgfglkfehpaoeommhkckmmpccipbj-Profile_0 '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 0 --app-id=gmnjgfglkfehpaoeommhkckmmpccipbj --remote-debugging-port=9692' persist lazy"
 	)
 )
 
+-- AI Studio (mulletware)
 hl.bind(
 	"CTRL + ALT + SHIFT + SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch brave-mojogeknlbnppmajemmkcfkilgaapppk-Profile_1 '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 1 --app-id=mojogeknlbnppmajemmkcfkilgaapppk --remote-debugging-port=9922' persist lazy"
+		"hyprscratch brave-gmnjgfglkfehpaoeommhkckmmpccipbj-Profile_1 '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 1 --app-id=gmnjgfglkfehpaoeommhkckmmpccipbj --remote-debugging-port=9922' persist lazy"
 	)
 )
 
+-- Looking Glass for Windows VM
 hl.bind("SUPER + R", function()
 	hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/custom/scripts/ensure-qmk-win.sh")
-	hl.dsp.exec_cmd(
-		"hyprscratch looking-glass-client '[fullscreen]  	env __NV_DISABLE_EXPLICIT_SYNC=1 /usr/bin/looking-glass-client' persist lazy"
+
+	hl.dispatch(
+		hl.dsp.exec_cmd(
+			"hyprscratch looking-glass-client 'env __NV_DISABLE_EXPLICIT_SYNC=1 /usr/bin/looking-glass-client' persist lazy"
+		)
 	)
 end)

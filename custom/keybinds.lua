@@ -162,22 +162,22 @@ hl.bind(
 	{ locked = true, repeating = true }
 )
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mute"), { locked = true })
-hl.bind(
-	"SUPER + SHIFT + M",
-	hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mute"),
-	{ locked = true, description = "Media: Toggle mute" }
-)
+-- hl.bind(
+-- 	"SUPER + SHIFT + M",
+-- 	hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mute"),
+-- 	{ locked = true, description = "Media: Toggle mute" }
+-- )
 hl.bind(
 	"ALT + XF86AudioMute",
 	hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"),
 	{ locked = true }
 )
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"), { locked = true })
-hl.bind(
-	"SUPER + ALT + M",
-	hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"),
-	{ locked = true, description = "Media: Toggle mic" }
-)
+-- hl.bind(
+-- 	"SUPER + ALT + M",
+-- 	hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"),
+-- 	{ locked = true, description = "Media: Toggle mic" }
+-- )
 
 -- Resize windows — routed through resize_if_ok so the locked terminal is skipped.
 hl.bind("SUPER + Minus", function()
@@ -267,11 +267,11 @@ hl.bind("SUPER + CTRL + t", hl.dsp.global("quickshell:timewarriorEditTags"))
 
 -- Brave profiles
 -- SUPER+P: default launch (Profile 0, "Dmanke main")
-hl.bind("SUPER + P", hl.dsp.exec_cmd("brave --remote-debugging-port=9222 --profile-directory=Profile\\ 0"))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("brave --remote-debugging-port=9692 --profile-directory=Profile\\ 0"))
 -- CTRL+SUPER+P: secondary profile ("Dustin D Schultz", Profile 4)
 hl.bind(
 	"CTRL + SUPER + P",
-	hl.dsp.exec_cmd("brave --remote-debugging-port=9222 --profile-directory=Profile\\ 4"),
+	hl.dsp.exec_cmd("brave --remote-debugging-port=9283 --profile-directory=Profile\\ 4"),
 	{ description = "Brave: Dustin D Schultz profile" }
 )
 -- ALT+SUPER+P: profile picker (fuzzel menu; hides profiles with open windows).
