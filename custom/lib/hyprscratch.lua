@@ -291,4 +291,19 @@ function M.install(pads)
 	end)
 end
 
+-- Is a scratchpad currently SHOWN (mapped on a normal workspace)? hyprscratch
+-- parks a hidden scratchpad on a special workspace, and a cold launch has no
+-- window yet -- both mean the next toggle will OPEN it. Matches the stable
+-- creation-time initialTitle (the live title can change after mapping).
+function M.scratchpad_visible(match_title)
+	for _, w in ipairs(hl.get_windows()) do
+		if (w.initial_title == match_title or w.title == match_title) and w.mapped then
+			if w.workspace and not w.workspace.special then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 return M
