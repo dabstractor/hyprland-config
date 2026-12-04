@@ -291,7 +291,7 @@ hl.bind(
 -- hyprland/keybinds.lua (end4 dir).
 hl.bind(
 	"CTRL + SUPER + ALT + D",
-	hl.dsp.exec_cmd("$HOME/.local/bin/voicectl toggle"),
+	hl.dsp.exec_cmd("$HOME/.local/bin/voicectl hotkey"), -- hotkey = focus router: nvim native | tmux paste + ASR seed | keystrokes
 	{ description = "Voice: Toggle dictation (big model)" }
 )
 -- lite model (small.en only). Robust toggle (fixes silent no-op over VNC + after session flaps):
@@ -311,7 +311,7 @@ hl.bind(
 			.. 'XDG_RUNTIME_DIR="$RD" systemctl --user start voice-typing.service; '
 			.. 'S="$RD/voice-typing/control.sock"; i=0; '
 			.. 'while [ "$i" -lt 50 ] && [ ! -S "$S" ]; do sleep 0.1; i=$((i+1)); done; '
-			.. 'XDG_RUNTIME_DIR="$RD" /home/dustin/projects/voice-typing/.venv/bin/voicectl toggle-lite'
+			.. 'XDG_RUNTIME_DIR="$RD" /home/dustin/projects/voice-typing/.venv/bin/voicectl hotkey'
 	)
 ) -- little/lite model (small.en only)
 -- Block mode (2026-11-27): nothing is typed while you speak; the finished sentence is
@@ -361,7 +361,7 @@ hl.bind(
 -- dlna video picker: ephemeral floating alacritty, fresh instance every
 -- press, dies after selection (window rule in custom/rules.lua)
 hl.bind(
-	"SUPER + ALT + V",
+	"SUPER + SHIFT + V",
 	hl.dsp.exec_cmd("alacritty --title dlna-picker -e dlna"),
 	{ description = "dlna: video picker" }
 )

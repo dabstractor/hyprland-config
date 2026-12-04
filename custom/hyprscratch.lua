@@ -1,6 +1,7 @@
--- a══════════════════════════════════════════════════════════════════════════
+-- ═══════════════════════════════════════════════════════════════════════════
 -- SCRATCHPADS
 -- ═══════════════════════════════════════════════════════════════════════════
+local scratch = require("custom.lib.hyprscratch")
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprscratch init clean spotless")
@@ -48,7 +49,7 @@ hl.bind(
 hl.bind(
 	"SUPER + M",
 	hl.dsp.exec_cmd(
-		"hyprscratch Mattermost '[float;size (monitor_w*0.8) (monitor_h*0.8); center;] brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist"
+		"hyprscratch Mattermost '[size (monitor_w*0.8) (monitor_h*0.2)] brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist shiny"
 	)
 )
 
@@ -64,17 +65,24 @@ hl.bind(
 hl.bind(
 	"SUPER + Y",
 	hl.dsp.exec_cmd(
-		"hyprscratch brave-cinhimbnkkaeohfgghhklpknlkffjgod-Profile_0 '[float; size monitor_w*0.42 monitor_h*0.42;center] brave --profile-directory=Profile\\ 0 --app-id=cinhimbnkkaeohfgghhklpknlkffjgod --remote-debugging-port=9692' persist lazy"
+		"hyprscratch brave-cinhimbnkkaeohfgghhklpknlkffjgod-Profile_0 '[size (monitor_w*0.42) (monitor_h*0.12);center] brave --profile-directory=Profile\\ 0 --app-id=cinhimbnkkaeohfgghhklpknlkffjgod --remote-debugging-port=9692' persist"
 	)
 )
 
 -- Limoni-Voice chat
-hl.bind(
-	"SUPER + V",
-	hl.dsp.exec_cmd(
-		"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e zsh -c \"limoni-voice --lan-only --join hotbox --token itup\"' persist lazy"
-	)
-)
+hl.bind("SUPER + V", function()
+	-- when we open it, we need to pause system music (only on open: the
+	-- scratchpad toggles, so don't pause again when this press hides it)
+	if not scratch.scratchpad_visible("limoni-voice") then
+		hl.dispatch(hl.dsp.exec_cmd("playerctl pause"))
+	end
+
+	hl.dispatch(hl.dsp.exec_cmd(
+		-- "hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e zsh -c \"limoni-voice --lan-only --join hotbox --token itup\"' persist lazy"
+		"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e systemd-run --user --scope --collect --quiet --unit \"app-limoni\\x2dvoice-$$.scope\" limoni-voice --lan-only --join hotbox --token itup' persist shiny"
+	))
+end)
+hl.bind("SUPER + ALT + V", hl.dsp.global("limoni-voice:push-to-talk"))
 
 -- Jitsi Meet
 hl.bind(
@@ -136,7 +144,7 @@ hl.bind(
 hl.bind(
 	"SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] claude-desktop' persist lazy"
+		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 0] claude-desktop' persist lazy"
 	)
 )
 
@@ -144,7 +152,7 @@ hl.bind(
 hl.bind(
 	"ALT + SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch 'brave-www.chatgpt.com__-Profile_4' '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 4 --app=https://www.chatgpt.com --debugging-port=9283' persist lazy"
+		"hyprscratch 'brave-www.chatgpt.com__-Profile_4' '[size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 4 --app=https://www.chatgpt.com --debugging-port=9283' persist lazy"
 	)
 )
 
@@ -152,7 +160,7 @@ hl.bind(
 hl.bind(
 	"CTRL + SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch 'brave-www.chatgpt.com__-Profile_0' '[float;size (monitor_w*0.8) (monitor_h*0.995);move 0 (monitor_h*-0.012)] brave --profile-directory=Profile\\ 0 --app=https://www.chatgpt.com --remote-debugging-port=9692' persist lazy"
+		"hyprscratch 'brave-www.chatgpt.com__-Profile_0' '[center;size (monitor_w*0.8) (monitor_h*0.995)] brave --profile-directory=Profile\\ 0 --app=https://www.chatgpt.com --remote-debugging-port=9692' persist lazy"
 	)
 )
 
