@@ -77,10 +77,11 @@ hl.bind("SUPER + V", function()
 		hl.dispatch(hl.dsp.exec_cmd("playerctl pause"))
 	end
 
-	hl.dispatch(hl.dsp.exec_cmd(
-		-- "hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e zsh -c \"limoni-voice --lan-only --join hotbox --token itup\"' persist lazy"
-		"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e systemd-run --user --scope --collect --quiet --unit \"app-limoni\\x2dvoice-$$.scope\" limoni-voice --lan-only --join hotbox --token itup' persist shiny"
-	))
+	hl.dispatch(
+		hl.dsp.exec_cmd(
+			"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e systemd-run --user --scope --collect --quiet --unit \"app-limoni\\x2dvoice-$$.scope\" limoni-voice --lan-only --join hotbox --token itup' persist shiny"
+		)
+	)
 end)
 hl.bind("SUPER + ALT + V", hl.dsp.global("limoni-voice:push-to-talk"))
 
@@ -144,7 +145,7 @@ hl.bind(
 hl.bind(
 	"SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 0] claude-desktop' persist lazy"
+		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 0] claude-desktop' persist shiny"
 	)
 )
 

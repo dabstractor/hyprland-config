@@ -173,6 +173,9 @@ hl.bind(
 	{ locked = true }
 )
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"), { locked = true })
+
+hl.bind("SUPER_L + X", hl.dsp.exec_cmd("playerctl play-pause"))
+
 -- hl.bind(
 -- 	"SUPER + ALT + M",
 -- 	hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"),
@@ -373,6 +376,8 @@ hl.bind("SUPER + ALT + grave", function()
 	hl.dispatch(hl.dsp.focus({ workspace = workspace_in_group(1) }))
 	hl.exec_cmd("mpv-pause-all")
 end, { description = "mpv: pause all instances, jump to workspace 1 in group" })
+
+--
 
 -- Window-leader mode (SUPER+W -> encoder resize, mirroring neovim's <C-w>).
 -- Loaded last and guarded by pcall so an error in winmode.lua can never take

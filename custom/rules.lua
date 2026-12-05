@@ -93,7 +93,7 @@ end)
 local term_focus_guard = hl.window_rule({
 	name = "term-focus-guard",
 	match = { class = ".*" },
-	no_initial_focus = true,
+	-- no_initial_focus = true,
 })
 
 -- Is the floating terminal scratchpad currently shown on a normal workspace?
