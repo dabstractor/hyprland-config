@@ -241,7 +241,7 @@ hl.bind("SUPER + Space", hl.dsp.exec_cmd("vicinae toggle"))
 
 hl.bind(
 	"ALT + SUPER + T",
-	hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh 'kitty -1' 'alacritty' 'foot' 'ghostty'")
+	hl.dsp.exec_cmd("~/.config/hypr/hyprland/scripts/launch_first_available.sh 'ghostty' 'foot' 'kitty -1' 'alacritty'")
 )
 -- Super + left-drag to move (float) windows. This is an end4 default
 -- (hyprland/keybinds.lua binds SUPER+mouse:272 -> window.drag), but
