@@ -63,7 +63,7 @@ hl.unbind("SUPER + B")
 
 -- hl.unbind("SUPER + O")
 
--- hl.unbind("SUPER + N")
+hl.unbind("SUPER + N")
 
 -- hl.unbind("SUPER + Slash")
 
@@ -214,7 +214,7 @@ hl.unbind("SUPER+SHIFT + L")
 
 hl.unbind("SUPER + Return")
 
-hl.unbind("CTRL+ALT + T")
+hl.unbind("CTRL + ALT + T")
 
 hl.unbind("SUPER + E")
 
@@ -226,11 +226,11 @@ hl.unbind("CTRL+SUPER+SHIFT+ALT + W")
 
 hl.unbind("SUPER + X")
 
-hl.unbind("CTRL+SUPER + V")
+hl.unbind("CTRL + SUPER + V")
 
 hl.unbind("SUPER + I")
 
-hl.unbind("CTRL+SHIFT + Escape")
+hl.unbind("CTRL + SHIFT + Escape")
 
 hl.unbind("SUPER + P")
 
@@ -239,6 +239,9 @@ hl.unbind("SUPER + P")
 hl.unbind("CTRL + SUPER + P")
 
 hl.unbind("SUPER + Semicolon")
--- hl.unbind("SUPER + ALT + S")
+hl.unbind("SUPER + ALT + S")
+hl.unbind("SUPER + S")
+hl.unbind("SUPER + D")
+hl.unbind("SUPER + ALT + F")
 
 -- splitratio -> freed for hyprscratch obsidian vault

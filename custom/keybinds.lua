@@ -174,7 +174,9 @@ hl.bind(
 )
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("~/.config/hypr/custom/scripts/volume-keys.sh mic-mute"), { locked = true })
 
-hl.bind("SUPER_L + X", hl.dsp.exec_cmd("playerctl play-pause"))
+-- A sided Super is a chord key in Hyprland and defers the solo workspace
+-- indicator until release. Use the generic modifier to keep both holds live.
+hl.bind("SUPER + X", hl.dsp.exec_cmd("playerctl play-pause"))
 
 -- hl.bind(
 -- 	"SUPER + ALT + M",
@@ -265,8 +267,8 @@ end)
 hl.bind("SUPER + SHIFT + Delete", hl.dsp.exec_cmd("systemctl suspend || loginctl suspend"), { locked = true })
 
 -- Timewarrior
-hl.bind("SUPER + t", hl.dsp.global("quickshell:timewarriorStartOrStop"))
-hl.bind("SUPER + CTRL + t", hl.dsp.global("quickshell:timewarriorEditTags"))
+-- hl.bind("SUPER + t", hl.dsp.global("quickshell:timewarriorStartOrStop"))
+-- hl.bind("SUPER + CTRL + t", hl.dsp.global("quickshell:timewarriorEditTags"))
 
 -- Brave profiles
 -- SUPER+P: default launch (Profile 0, "Dmanke main")
@@ -342,14 +344,23 @@ hl.bind(
 	{ description = "Emoji: Quickshell GUI picker" }
 )
 
+-- hl.bind()a toggle window to special or r+0
+
+-- Faux fullscreen: base SUPER+ALT+F spoof unbound in custom/unbinds.lua; SUPER+D stays free
+hl.bind(
+	"SUPER + ALT + F",
+	hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),
+	{ description = "Window: Faux fullscreen" }
+)
+
 ----------------------------------------------------------------------
 -- Dwindle split-direction toggle
 ----------------------------------------------------------------------
 
--- SUPER+ALT+S was "Window: Send to scratchpad" (hyprland/keybinds.lua);
--- re-purposed per user instruction. Needs dwindle.preserve_split = true
--- (already set globally).
--- hl.bind("SUPER + ALT + S", hl.dsp.layout("togglesplit"), { description = "Dwindle: toggle split direction" })
+hl.bind("CTRL + SUPER + S", hl.dsp.workspace.toggle_special("special"))
+
+-- SUPER+ALT+S for "Window: Send to scratchpad" (hyprland/keybinds.lua);
+hl.bind("SUPER + ALT + S", hl.dsp.window.move({ workspace = "special:special", follow = false }), U)
 
 -- NOTE: SUPER+Tab used to ALSO bind quickshell:cyclenext here. Identical
 -- duplicate binds BOTH fire in 0.56 (no last-wins), so Super+Tab was
@@ -378,6 +389,20 @@ hl.bind("SUPER + ALT + grave", function()
 end, { description = "mpv: pause all instances, jump to workspace 1 in group" })
 
 --
+--
+
+-- Open neovide
+hl.bind("SUPER + N", function()
+	hl.exec_cmd("cd ~/projects/ && neovide --no-fork --no-tabs -- ")
+	-- hl.exec_cmd("exec neovide --no-fork --no-tabs -- ")
+end, { description = "Launch Neovide" })
+
+-- replace end4's with a +alt version to free up neovide on super+N
+hl.bind(
+	"SUPER + ALT + N",
+	hl.dsp.global("quickshell:sidebarRightToggle"),
+	{ description = "Shell: Toggle right sidebar" }
+)
 
 -- Window-leader mode (SUPER+W -> encoder resize, mirroring neovim's <C-w>).
 -- Loaded last and guarded by pcall so an error in winmode.lua can never take
