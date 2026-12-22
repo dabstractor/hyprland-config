@@ -21,7 +21,10 @@ hl.bind(
 	)
 )
 
--- Terminal
+-- Terminal. No --title flag: Alacritty 0.17's --title PINS the title and
+-- blocks OSC updates, defeating tmux set-titles ("terminal - <app>"). The
+-- initial title comes from alacritty.toml's window.title instead, so
+-- initialTitle stays "terminal" and is_locked_terminal still matches.
 hl.bind(
 	"ALT + Space",
 	hl.dsp.exec_cmd(
@@ -49,7 +52,7 @@ hl.bind(
 hl.bind(
 	"SUPER + M",
 	hl.dsp.exec_cmd(
-		"hyprscratch Mattermost '[size (monitor_w*0.8) (monitor_h*0.2)] brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist shiny"
+		"hyprscratch Mattermost '[size (monitor_w*0.8) (monitor_h*0.2)] brave --profile-directory=Profile\\ 0 --app-id=fjfnihdkbmkholglpghpnmnbijmeedij --remote-debugging-port=9692' persist lazy"
 	)
 )
 
@@ -65,7 +68,7 @@ hl.bind(
 hl.bind(
 	"SUPER + Y",
 	hl.dsp.exec_cmd(
-		"hyprscratch brave-cinhimbnkkaeohfgghhklpknlkffjgod-Profile_0 '[size (monitor_w*0.42) (monitor_h*0.12);center] brave --profile-directory=Profile\\ 0 --app-id=cinhimbnkkaeohfgghhklpknlkffjgod --remote-debugging-port=9692' persist"
+		"hyprscratch brave-cinhimbnkkaeohfgghhklpknlkffjgod-Profile_0 '[size (monitor_w*0.42) (monitor_h*0.12);center] brave --profile-directory=Profile\\ 0 --app-id=cinhimbnkkaeohfgghhklpknlkffjgod --remote-debugging-port=9692' lazy shiny"
 	)
 )
 
@@ -77,11 +80,10 @@ hl.bind("SUPER + V", function()
 		hl.dispatch(hl.dsp.exec_cmd("playerctl pause"))
 	end
 
-	hl.dispatch(
-		hl.dsp.exec_cmd(
-			"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e systemd-run --user --scope --collect --quiet --unit \"app-limoni\\x2dvoice-$$.scope\" limoni-voice --lan-only --join hotbox --token itup' persist shiny"
-		)
-	)
+	hl.dispatch(hl.dsp.exec_cmd(
+		-- "hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e zsh -c \"limoni-voice --lan-only --join hotbox --token itup\"' persist lazy"
+		"hyprscratch limoni-voice '[float;size (monitor_w*0.3) (monitor_h*0.4);move (monitor_w*0.5) (monitor_h*0.5)] kitty --title limoni-voice -e systemd-run --user --scope --collect --quiet --unit \"app-limoni\\x2dvoice-$$.scope\" limoni-voice --lan-only --join hotbox --token itup' persist shiny"
+	))
 end)
 hl.bind("SUPER + ALT + V", hl.dsp.global("limoni-voice:push-to-talk"))
 
@@ -145,7 +147,7 @@ hl.bind(
 hl.bind(
 	"SUPER + A",
 	hl.dsp.exec_cmd(
-		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 0] claude-desktop' persist shiny"
+		"hyprscratch Claude '[size (monitor_w*0.8) (monitor_h*0.995);move 0 0] claude-desktop' persist lazy"
 	)
 )
 
