@@ -357,10 +357,12 @@ hl.bind(
 -- Dwindle split-direction toggle
 ----------------------------------------------------------------------
 
-hl.bind("CTRL + SUPER + S", hl.dsp.workspace.toggle_special("special"))
+-- toggle_special(x) targets `special:x` (a "special:main" arg would mean special:special:main)
+hl.bind("CTRL + SUPER + S", hl.dsp.workspace.toggle_special("main"))
 
 -- SUPER+ALT+S for "Window: Send to scratchpad" (hyprland/keybinds.lua);
-hl.bind("SUPER + ALT + S", hl.dsp.window.move({ workspace = "special:special", follow = false }), U)
+hl.bind("SUPER + ALT + S", hl.dsp.window.move({ workspace = "special:main", follow = false }), U)
+hl.bind("CTRL + SUPER + ALT + S", hl.dsp.window.move({ workspace = "special:main", follow = true }), U)
 
 -- NOTE: SUPER+Tab used to ALSO bind quickshell:cyclenext here. Identical
 -- duplicate binds BOTH fire in 0.56 (no last-wins), so Super+Tab was

@@ -241,6 +241,10 @@ hl.unbind("CTRL + SUPER + P")
 hl.unbind("SUPER + Semicolon")
 hl.unbind("SUPER + ALT + S")
 hl.unbind("SUPER + S")
+-- base keybinds.lua binds CTRL+SUPER+S to toggle its "special" scratchpad; cleared
+-- so the custom special:main toggle on the same keys doesn't double-fire (both
+-- fire per press, and the second show displaces the first, so it never hides)
+hl.unbind("CTRL + SUPER + S")
 hl.unbind("SUPER + D")
 hl.unbind("SUPER + ALT + F")
 
