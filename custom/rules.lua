@@ -49,6 +49,12 @@ hl.window_rule({ match = { class = "^steam.*app.*" }, fullscreen = true })
 -- Bitwarden extension.
 hl.window_rule({ match = { class = ".*nngceckbapebfimnlniiiahkandclblb.*" }, float = true })
 hl.window_rule({ match = { title = "Bitwarden" }, size = { "200", "400" } })
+hl.window_rule({
+	match = { title = "imv - .*" },
+	float = true,
+	center = true,
+	size = { "(monitor_w*0.8)", "(monitor_h*0.8)" },
+})
 
 -- -- pgmodeler.
 -- hl.window_rule({ match = { class = "^pgmodeler$" }, float = true })
